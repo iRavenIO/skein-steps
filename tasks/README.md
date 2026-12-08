@@ -13,6 +13,7 @@ Result: `skein-steps-data` 0.1.0 and `skein-steps-ai` 0.1.0, and the `ticket-tri
 | 3 | [03-ai.md](03-ai.md) | the AI steps |
 | 4 | [04-example.md](04-example.md) | the ticket-triage example |
 | 5 | [05-finish.md](05-finish.md) | docs in sync, versions 0.1.0, tags |
+| 6 | [06-large.md](06-large.md) | the large-source steps and example, versions 0.2.0. Starts only after core Stage 12 and drivers Stage 6. |
 
 Progress is tracked in [STATUS.md](STATUS.md).
 

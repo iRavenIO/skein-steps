@@ -13,9 +13,9 @@ Three repositories, built in this order, cloned side by side:
 ## Start here
 
 1. Check that `../Skein/tasks/STATUS.md` and `../skein-drivers/tasks/STATUS.md` are fully ticked. If not, go there first and follow their `AGENTS.md`.
-2. Read `README.md`, `CONTRIBUTING.md`, `docs/layout.md`, `docs/steps.md`; in the core `docs/04`, `docs/05`, `docs/12`, `docs/17`, `docs/18`; in the drivers `docs/files.md` and `docs/model.md`. The docs are the specification.
+2. Read `README.md`, `CONTRIBUTING.md`, `docs/layout.md`, `docs/steps.md`; in the core `docs/04`, `docs/05`, `docs/12`, `docs/17`, `docs/18`, `docs/19`; in the drivers `docs/files.md` and `docs/model.md`. The docs are the specification.
 3. Read `tasks/README.md` and follow its rules exactly.
-4. Take the first unchecked task in `tasks/STATUS.md`, do it, repeat until all are checked. Then stop.
+4. Take the first unchecked task in `tasks/STATUS.md`, do it, repeat until Stage 5 is checked. Then go to `../Skein` (Stage 12, version 0.3.0). Stage 6 here waits for the core's Stage 12 and the drivers' Stage 6.
 
 ## The short version of the rules
 

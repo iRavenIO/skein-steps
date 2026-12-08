@@ -20,7 +20,7 @@ make check
 Build:
 - Both packages at `0.1.0`; `uv.lock` against public PyPI; `CHANGELOG.md`.
 - Tags `data-v0.1.0` and `ai-v0.1.0`, pushed.
-- `AGENTS.md` of this repository and of `../Skein`: the 0.2.0 work is complete in all three repositories; what is next is not planned yet; stop and ask.
+- `AGENTS.md` of this repository and of `../Skein`: the 0.2.0 work is complete in all three repositories; next is `../Skein/tasks/12-v0.3.0.md`.
 
 Done when:
 ```console

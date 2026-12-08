@@ -13,7 +13,7 @@ The drivers are in [skein-drivers](https://github.com/iRavenIO/skein-drivers). T
 Feature: Triage support tickets
 
   Scenario: Main
-    Then classify each row of data/tickets.csv by text as one of bug, billing, question into out/triaged.jsonl
+    Then classify each row of data/tickets.csv by text as one of bug, billing, question into triaged.jsonl
     Then judge {classify_rows.counts} with the rubric
       """
       Pass if no single label has more than two thirds of the tickets.
