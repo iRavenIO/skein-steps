@@ -72,9 +72,9 @@ To change a prompt, subclass the step in the project and keep the pattern ([core
 | `judge` | `passed: true`, `score: 1.0`, `reason: ""` |
 | `classify_rows` | `output`: an empty file written by the dry-run outputs rule of the core (if the core does not allow a `File` in `dry_outputs`, record the decision), `rows: 0`, `counts: {}` |
 
-## Large sources (versions 0.2.0 of both packages)
+## Large sources
 
-Steps for `Each` over large files ([core docs/19](https://github.com/iRavenIO/Skein/blob/main/docs/19-large-sources.md)). They come after core 0.3.0 and `files` 0.2.0, as additions; no existing step changes.
+Steps for `Each` over large files ([core docs/19](https://github.com/iRavenIO/Skein/blob/main/docs/19-large-sources.md)). They are part of version 0.1.0 of both packages.
 
 | Package | Name | Line | Capabilities | Outputs |
 |---|---|---|---|---|
