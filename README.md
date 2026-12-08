@@ -29,4 +29,4 @@ Status: planned. See [tasks/](tasks/README.md).
 
 ## License
 
-MIT
+Apache 2.0
