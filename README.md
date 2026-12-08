@@ -24,6 +24,9 @@ A whole project to try: [examples/ticket-triage](docs/steps.md#the-example-proje
 
 Status: planned. See [tasks/](tasks/README.md).
 
+- One page per step: [wiki/](wiki/Home.md).
+- Adding a step: [CONTRIBUTING.md](CONTRIBUTING.md). Every package is checked against the core's interface 0 by `skein lint` in CI.
+
 ## License
 
 MIT

@@ -8,13 +8,14 @@ Read first: [docs/steps.md · skein-steps-data](../docs/steps.md#skein-steps-dat
 
 ### T2.1 · Read, count, list
 
-Build: `read_rows.py`, `read_document.py`, `count_rows.py`, `list_files.py`, each one decorated function with description, `params`, `examples`, `outputs`, and `drivers` naming only the capabilities it calls. Register each module in `skein.steps`.
+Build: `read_rows.py`, `read_document.py`, `count_rows.py`, `list_files.py`, each created with `scripts/new.py step data <name>`, each one decorated function with description, `params`, `examples`, `outputs`, and `drivers` naming only the capabilities it calls. Delete the template's `echo` step and its test.
 
 Tests (per step): on a fake `files` driver; in a one-line feature on `LocalFiles` in `tmp_path`; `read_rows` on a file over `max_output_bytes` fails the line with the core's oversize reason; `read_document` on a list fails with `Result.fail`; `count_rows` on a generated 200 000-row CSV keeps memory flat (`tracemalloc`); the step is safe (check the plan).
 
 Done when:
 ```console
 uv run pytest packages/data -q
+uv run skein lint packages/data
 make check
 ```
 
@@ -29,5 +30,6 @@ Tests: every format by extension; the written file is read back by `read_rows` i
 Done when:
 ```console
 uv run pytest packages/data -q
+uv run skein lint packages/data
 make check
 ```

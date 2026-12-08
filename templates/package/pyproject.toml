@@ -1,0 +1,18 @@
+[project]
+name = "skein-steps-example"
+version = "0.1.0"
+description = "Example steps: the template for new step packages."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["skein>=0.2,<1"]
+
+[project.entry-points."skein.steps"]
+echo = "skein_steps_example.echo"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skein_steps_example"]
