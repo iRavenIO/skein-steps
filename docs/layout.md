@@ -1,7 +1,7 @@
 # Repository layout, packaging and checks
 
 ```text
-skein-steps/
+Steps/
 ├── pyproject.toml              # uv workspace root, not a package
 ├── uv.lock
 ├── Makefile                    # make check
@@ -35,9 +35,9 @@ Entry points: each package registers its step modules in the group `skein.steps`
 ```toml
 # pyproject.toml (workspace root)
 [tool.uv.sources]
-skein = { path = "../Skein", editable = true }
-skein-drivers-files = { path = "../skein-drivers/packages/files", editable = true }
-skein-drivers-model = { path = "../skein-drivers/packages/model", editable = true }
+skein = { path = "../Core", editable = true }
+skein-drivers-files = { path = "../Drivers/packages/files", editable = true }
+skein-drivers-model = { path = "../Drivers/packages/model", editable = true }
 ```
 
 The example's tests install the `openai` extra only for the optional live test. CI checks out all three repositories side by side, as in skein-drivers. They are public, so no token is needed.

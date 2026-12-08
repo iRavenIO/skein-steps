@@ -4,7 +4,7 @@ Result: the steps of [docs/steps.md · Large sources](../docs/steps.md#large-sou
 
 The core (Stage 11) and the `files` driver (Stage 3 of skein-drivers) already support large sources.
 
-Read first: [docs/steps.md](../docs/steps.md) (all of it), `../Skein/docs/19-large-sources.md`, `../skein-drivers/docs/files.md · Large sources`.
+Read first: [docs/steps.md](../docs/steps.md) (all of it), `../Core/docs/19-large-sources.md`, `../Drivers/docs/files.md · Large sources`.
 
 ---
 

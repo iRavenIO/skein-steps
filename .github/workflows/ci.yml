@@ -13,19 +13,19 @@ jobs:
         python: ["3.11", "3.12"]
     defaults:
       run:
-        working-directory: skein-steps
+        working-directory: Steps
     steps:
       - uses: actions/checkout@v4
         with:
-          path: skein-steps
+          path: Steps
       - uses: actions/checkout@v4
         with:
           repository: iRavenIO/Skein
-          path: Skein
+          path: Core
       - uses: actions/checkout@v4
         with:
           repository: iRavenIO/skein-drivers
-          path: skein-drivers
+          path: Drivers
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python }}
