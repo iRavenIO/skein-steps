@@ -40,7 +40,7 @@ skein-drivers-files = { path = "../skein-drivers/packages/files", editable = tru
 skein-drivers-model = { path = "../skein-drivers/packages/model", editable = true }
 ```
 
-The example's tests install the `openai` extra only for the optional live test. CI checks out all three repositories side by side, as in skein-drivers (`SKEIN_REPO_TOKEN` must read both private repositories).
+The example's tests install the `openai` extra only for the optional live test. CI checks out all three repositories side by side, as in skein-drivers. They are public, so no token is needed.
 
 ## Rules
 
