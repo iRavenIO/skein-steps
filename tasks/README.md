@@ -2,7 +2,7 @@
 
 Result: `skein-steps-data` 0.1.0 and `skein-steps-ai` 0.1.0, and the `ticket-triage` example running on fakes and, with a key, on OpenAI.
 
-**Before the first task:** the core's Stage 11 and every task of `../skein-drivers/tasks/STATUS.md` must be done. If not, stop and finish them first.
+**Before the first task:** the core's Stages 11 and 12 and every task of `../skein-drivers/tasks/STATUS.md` must be done. If not, stop and finish them first.
 
 ## The stages
 
@@ -12,7 +12,8 @@ Result: `skein-steps-data` 0.1.0 and `skein-steps-ai` 0.1.0, and the `ticket-tri
 | 2 | [02-data.md](02-data.md) | the data steps |
 | 3 | [03-ai.md](03-ai.md) | the AI steps |
 | 4 | [04-example.md](04-example.md) | the ticket-triage example |
-| 5 | [05-finish.md](05-finish.md) | docs in sync, versions 0.1.0, tags |
+| 5 | [05-large.md](05-large.md) | the large-source steps and the large example |
+| 6 | [06-finish.md](06-finish.md) | docs in sync, versions 0.1.0, tags |
 
 Progress is tracked in [STATUS.md](STATUS.md).
 
