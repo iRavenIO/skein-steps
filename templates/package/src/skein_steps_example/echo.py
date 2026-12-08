@@ -9,7 +9,7 @@ from skein import Result, then
     "echo {text}",
     params={"text": "The text to give back."},
     outputs={"text": str},
-    examples=['Then echo "hello"'],
+    examples=["Then echo hello"],
 )
 def echo(ctx: Any, text: str) -> Result:
     """Give the text back as an output."""
