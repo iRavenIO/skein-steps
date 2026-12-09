@@ -1,6 +1,6 @@
-# Stage 6 · Finish
+# Stage 7 · Finish
 
-### T6.1 · Docs in sync
+### T7.1 · Docs in sync
 
 Build:
 - `docs/steps.md` matches the code exactly: patterns, outputs, codes, prompts' schemas, dry outputs.
@@ -15,15 +15,14 @@ make check
 
 ---
 
-### T6.2 · Version 0.1.0
+### T7.2 · Version 0.1.0
 
 Build:
 - Both packages at `0.1.0`; `uv.lock` against public PyPI; `CHANGELOG.md`.
-- Tags `data-v0.1.0` and `ai-v0.1.0`, pushed.
-- `AGENTS.md` of this repository and of `../Core`: the 0.2.0 work (with large sources) is complete in all three repositories; what is next (S3) is not planned yet; stop and ask.
+- Tags `data-v0.1.0` and `ai-v0.1.0`: do not create them; the maintainer tags after review. List them in the report.
+- `AGENTS.md` of this repository and of `../Core`: the 0.2.1 work (with large sources and search) is complete in all three repositories; what is next (S3, passes that run at the same time) is not planned yet; stop and ask.
 
 Done when:
 ```console
 make check
-git tag --list "*-v0.1.0"
 ```

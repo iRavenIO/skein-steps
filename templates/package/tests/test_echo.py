@@ -6,9 +6,8 @@ from skein.testing import run_feature
 # The step's own file, copied into a project's steps/ folder: the test needs no installed package.
 STEP = Path(__file__).parent.parent / "src" / "skein_steps_example" / "echo.py"
 
-FEATURE = """Feature: Echo
-  Scenario: Main
-    Then echo hello
+FEATURE = """FEATURE: Echo
+  THEN echo hello
 """
 
 

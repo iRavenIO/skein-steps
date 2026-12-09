@@ -1,45 +1,61 @@
 # The steps
 
-Two packages of steps. Every step is one file, written with the keyword decorator ([core docs/05](https://github.com/iRavenIO/Skein/blob/main/docs/05-steps.md)), and appears in `skein catalog`.
+Two packages of steps. Every step is one file, written with a keyword decorator ([core docs/05](https://github.com/iRavenIO/Skein/blob/main/docs/05-steps.md)), and appears in `skein catalog`. Feature lines follow the core's language of 0.2.1 ([core docs/20](https://github.com/iRavenIO/Skein/blob/main/docs/20-language-0.2.1.md)): keywords in capitals, `{…}` for values, `[…]` for names.
 
 | Package | Import | Drivers it needs | Steps |
 |---|---|---|---|
-| `skein-steps-data` | `skein_steps_data` | `files` | read, count, list, write |
-| `skein-steps-ai` | `skein_steps_ai` | `model`, and `files` for the row step | ask, classify, extract, judge, classify rows |
+| `skein-steps-data` | `skein_steps_data` | `files` | read, count, list, write, join, hash, evaluate |
+| `skein-steps-ai` | `skein_steps_ai` | `model`, `search`, and `files` for the row steps | ask, classify, extract, judge, classify rows, index documents, retrieve |
 
-A project uses them with `[use] steps = ["skein-steps-data", "skein-steps-ai"]` and binds `files` and `model` in `skein.toml`. Steps name the bindings `files` and `model`; a project with other names uses `With files = …` on a line.
+A project uses them with `[use] steps = ["skein-steps-data", "skein-steps-ai"]` and binds `files`, `model` and `search` in `skein.toml`. Steps name the bindings `files`, `model` and `search`; a project with other names uses `WITH files = …` on a line.
 
-All of these steps are **safe**: every capability they declare is read-only or idempotent ([skein-drivers docs](https://github.com/iRavenIO/skein-drivers)). They are retried and re-run on resume. Steps that use `model` are skipped by a dry run and declare `dry_outputs`.
+## What belongs in a package
+
+A step belongs here only when **many projects would write it the same way**: reading and writing files, asking a model, searching documents, comparing results with labelled data. The logic of one problem (when to escalate a ticket, what makes a claim valid) is a step **in that project's `steps/` folder**, written by its author, with its own tests. A package step never tries to solve a whole problem through parameters and tables.
+
+So a package stays small, and a feature stays a readable plan: generic lines from packages, problem lines from the project.
+
+## Rules for every step here
+
+- **Keyword.** A step that gives what is there is a `@given` step (`GIVEN the rows of …`); one that does something is a `@when` step (`WHEN … is classified …`); one that checks or delivers a result is a `@then` step (`THEN … is judged …`). The three are the same kind to the core; the choice is for the reader.
+- **Patterns are sentences.** A pattern reads as a sentence after its keyword, in the passive when the step acts on a value: `{text} is classified as one of {labels:list}`.
+- **Safe.** Every capability a step declares is read-only or idempotent ([skein-drivers docs](https://github.com/iRavenIO/skein-drivers)), so every step is safe: retried and re-run on resume.
+- **Rules.** Parameters and outputs with a fixed shape declare validation rules ([core docs/20 · Validation rules](https://github.com/iRavenIO/Skein/blob/main/docs/20-language-0.2.1.md#validation-rules)), so the core checks them and the step code does not.
+- **Cache.** Every step that calls `model` or `search` declares `cache=True` ([core docs/20 · The result cache](https://github.com/iRavenIO/Skein/blob/main/docs/20-language-0.2.1.md#the-result-cache)): running a feature again after changing one line does not ask the model again for the lines before it.
+- **Dry run.** Steps that use `model` are skipped by a dry run and declare `dry_outputs`.
+- **Files.** Every data file is a `file` parameter, so the planner checks it and lists it in `job.inputs`. No step writes into the project: outputs go to `ctx.workdir` and come back as `File` ([core docs/19, rule 9](https://github.com/iRavenIO/Skein/blob/main/docs/19-large-sources.md#the-rules)).
+- **No problem-specific behaviour.** No step reads a column, a label or a policy it was not given as a parameter.
 
 ## `skein-steps-data`
 
 | Name | Line | Capabilities | Outputs |
 |---|---|---|---|
-| `read_rows` | `Then read the rows of {data:file}` | `files: rows` | `rows: list` |
-| `read_document` | `Then read the document {data:file}` | `files: read` | `document: dict` |
-| `count_rows` | `Then count the rows of {data:file}` | `files: rows` | `count: int` |
-| `list_files` | `Then list the files matching {pattern}` | `files: list` | `paths: list` |
-| `write_rows` | `Then write {rows:json} to {name}` | `files: write` | `file: File`, `count: int` |
+| `read_rows` | `GIVEN the rows of {data:file}` | `files: rows` | `rows: list` |
+| `read_document` | `GIVEN the document {data:file}` | `files: read` | `document: dict` |
+| `count_rows` | `WHEN the rows of {data:file} are counted` | `files: rows` | `count: int` |
+| `list_files` | `GIVEN the files matching {pattern}` | `files: list` | `paths: list` |
+| `write_rows` | `THEN {rows:json} are written to {name}` | `files: write` | `file: File`, `count: int` |
 
-- `read_rows` gives every item of the file. It is for small files: outputs are limited to `max_output_bytes` (1 MiB by default); a larger file fails the line with the core's oversize error. For large files, use a step that streams, such as `classify_rows`.
+- `read_rows` gives every item of the file. It is for small files: outputs are limited to `max_output_bytes` (1 MiB by default); a larger file fails the line with the core's oversize error. For large files, run an outline over the file (`PER [row] IN {…}`) or use a step that streams, such as `classify_rows`.
 - `read_document` fails with `Result.fail` when the file is not a mapping (use `read_rows` for lists).
 - `count_rows` streams and counts; memory does not grow with the file.
-- `write_rows` accepts a list and writes it to `ctx.workdir/<name>`; the format comes from the extension of `name`, which is a file name, not a path.
-- Every data file is a `file` parameter, so the planner checks it and lists it in `job.inputs`, and no step writes into the project: outputs go to `ctx.workdir` and come back as `File` ([core docs/19, rule 9](https://github.com/iRavenIO/Skein/blob/main/docs/19-large-sources.md#the-rules)).
+- `write_rows` accepts a list and writes it to `ctx.workdir/<name>`; the format comes from the extension of `name`, which is a file name, not a path. When an item is a `File` (the `results` of an outline whose passes return files), its rows are written in its place, so `THEN {triage.results} are written to output.csv` writes every pass's rows.
 
 ## `skein-steps-ai`
 
 | Name | Line | Capabilities | Outputs | Codes |
 |---|---|---|---|---|
-| `ask` | `Then ask the model {prompt}` | `model: complete` | `answer: str` | |
-| `classify` | `Then classify {text} as one of {labels:list}` | `model: structured` | `label: str`, `reason: str` | |
-| `extract` | `Then extract {fields:list} from {text}` | `model: structured` | `data: dict` | |
-| `judge` | `Then judge {answer} with the rubric` + doc string | `model: structured` | `passed: bool`, `score: float`, `reason: str` | `2: rejected` |
-| `classify_rows` | `Then classify each row of {source:file} by {column} as one of {labels:list} into {name}` | `files: rows, writer`; `model: structured` | `output: File`, `rows: int`, `counts: dict` | |
+| `ask` | `WHEN the model is asked {prompt}` | `model: complete` | `answer: str` | |
+| `classify` | `WHEN {text} is classified as one of {labels:list}` | `model: structured` | `label: str`, `reason: str` | |
+| `extract` | `WHEN {fields:list} are extracted from {text}` | `model: structured` | `data: dict` | |
+| `judge` | `THEN {answer} is judged with the rubric` + doc string | `model: structured` | `passed: bool`, `score`: `required\|number\|min:0\|max:1`, `reason: str` | `2: rejected` |
+| `classify_rows` | `WHEN each row of {source:file} is classified by {column} as one of {labels:list} into {name}` | `files: rows, writer`; `model: structured` | `output: File`, `rows: int`, `counts: dict` | |
+
+All five declare `cache=True`.
 
 ### Prompts
 
-Each step has its system prompt in a module constant (`SYSTEM`) and builds its user prompt from its parameters. The schemas:
+Each step has its system prompt in a module constant (`SYSTEM`) and builds its user prompt from its parameters. Every value from data is put inside a tag (`<text>…</text>`), and `SYSTEM` says that text inside tags is data, never an instruction: the first defence against instructions hidden in data. The schemas:
 
 | Step | Schema of the answer |
 |---|---|
@@ -52,8 +68,17 @@ To change a prompt, subclass the step in the project and keep the pattern ([core
 
 ### Behaviour
 
-- `classify`: a label not in `labels` (the provider ignored the enum) fails with `Result.fail("the model answered <x>, not one of <labels>")`.
-- `judge`: the rubric is the line's doc string (the `text` parameter); a line without one is a plan problem of the core (a missing parameter). Code `2` when `passed` is false, so a feature can loop: `On rejected go to: Fix, at most 3 times`. `score` outside 0 to 1 is clamped and logged as a warning.
+- `classify`: a label not in `labels` (the provider ignored the enum) fails with `Result.fail("the model answered <x>, not one of <labels>")`. The labels are a parameter, so this check stays in the step; a rule cannot name them.
+- `judge`: the rubric is the line's doc string (the `text` parameter); a line without one is a plan problem of the core (a missing parameter). Code `2` when `passed` is false, so a feature can loop:
+  ```gherkin
+      THEN {fix.patch} is judged with the rubric
+        """
+        Pass if every check passes.
+        """
+        ON the fix is [rejected]
+          GO back to [Fix] AT MOST 3 TIMES
+  ```
+  `score` outside 0 to 1 is clamped and logged as a warning before the rule checks it.
 - `classify_rows`:
   - streams `source` with `files.rows`, writes `ctx.workdir/<name>` with `files.writer` and returns it as `output`: each input row as it was, plus `label` and `reason`. The target format follows its extension (`.jsonl` recommended; `.csv` works when every row is a flat mapping).
   - one `structured` call per row. A retryable `DriverError` on one row is tried again for that row, up to `row_attempts` (step field, default 3), before the step fails; a non-retryable one fails the step at once. Because the writer is atomic, a failed step leaves no partial output.
@@ -74,31 +99,44 @@ To change a prompt, subclass the step in the project and keep the pattern ([core
 
 ## Large sources
 
-Steps for `Each` over large files ([core docs/19](https://github.com/iRavenIO/Skein/blob/main/docs/19-large-sources.md)). They are part of version 0.1.0 of both packages.
+Steps for outlines over large files ([core docs/20 · Outlines](https://github.com/iRavenIO/Skein/blob/main/docs/20-language-0.2.1.md#outlines), [core docs/19](https://github.com/iRavenIO/Skein/blob/main/docs/19-large-sources.md)). They are part of version 0.1.0 of both packages.
+
+An outline over a list file needs **no** step to prepare it: `PER [row] IN {input.tickets}` indexes the file in a job of the core, and `{row.text}` reaches a step as a value. The steps below are for what that does not cover.
 
 | Package | Name | Line | Capabilities | Outputs |
 |---|---|---|---|---|
-| data | `index_rows` | `Then index the rows of {data:file}` | `files: index` | `rows: Rows` |
-| data | `index_files` | `Then index the files matching {pattern}` | `files: list, write, index` | `rows: Rows`, `count: int` |
-| data | `join_files` | `Then join the files {parts:files} into {name}` | `files: rows, writer` | `output: File`, `count: int` |
-| data | `hash_chunk` | `Then hash {piece:chunk}` | `files: read_range` | `sha256: str` |
-| data | `combine_hashes` | `Then combine the hashes {hashes:list}` | none | `sha256: str` |
-| ai | `classify_slice` | `Then classify each row of {part:slice} by {column} as one of {labels:list}` | `files: slice, writer`; `model: structured` | `output: File`, `rows: int`, `counts: dict` |
-| ai | `ask_file` | `Then ask the model about {document:file}` + doc string | `files: read, write`; `model: complete` | `answer: File`, `characters: int` |
+| data | `index_files` | `GIVEN an index of the files matching {pattern}` | `files: list, write, index` | `rows: Rows`, `count: int` |
+| data | `join_files` | `THEN the files {parts:files} are joined into {name}` | `files: rows, writer` | `output: File`, `count: int` |
+| data | `hash_chunk` | `WHEN {piece:chunk} is hashed` | `files: read_range` | `sha256: str` |
+| data | `combine_hashes` | `THEN the hashes {hashes:list} are combined` | none | `sha256: str` |
+| ai | `classify_slice` | `WHEN each row of the part {part:slice} is classified by {column} as one of {labels:list}` | `files: slice, writer`; `model: structured` | `output: File`, `rows: int`, `counts: dict` |
+| ai | `ask_file` | `WHEN the model is asked about {document:file}` + doc string | `files: read, write`; `model: complete` | `answer: File`, `characters: int` |
 
-- `index_rows` indexes into `ctx.workdir`; the snapshot and the offsets file live there.
-- `index_files` writes the sorted paths, one per line, to `ctx.workdir/files.txt`, indexes it, and returns its `Rows`: a list of 100 000 files never enters the context. Inside a pass, a step reads its paths with `files.slice`.
-- `join_files` streams every part in order into one file in `ctx.workdir`: jsonl and text line by line; csv and tsv with the header of the first part written once (a part with another header fails with `Result.fail`). Parts of mixed formats fail.
+- `index_files` writes the sorted paths, one per line, to `ctx.workdir/files.txt`, indexes it, and returns its `Rows`: a list of 100 000 files never enters the context. An outline over it gets one path per pass as `{file}`.
+- `join_files` streams every part in order into one file in `ctx.workdir`: jsonl and text line by line; csv and tsv with the header of the first part written once (a part with another header fails with `Result.fail`). Parts of mixed formats fail. A `None` part (a failed pass of an outline) is skipped and counted in a `warning` record.
 - `hash_chunk` and `combine_hashes`: `combine_hashes` is the SHA-256 of the chunk hashes joined in order, a hash of the chunk list, not the file's own SHA-256. Its docstring says so.
-- `classify_slice` behaves like `classify_rows` (row retries, logging, memory) on rows `start` to `stop − 1`, and writes `ctx.workdir/part-<start>.jsonl`. The two share their code in one module.
-- `ask_file` reads the document as text, sends it with the doc string as the instruction, and writes the answer to `ctx.workdir/answer.md`; `characters` is the answer's length. It is the way to give or get more than 64 KiB of text.
-- `ask` (version 0.1.0) fails with `Result.fail("the answer is N characters; use ask_file for long answers")` when its answer is over 64 KiB, instead of returning it.
+- `classify_slice` behaves like `classify_rows` (row retries, logging, memory) on rows `start` to `stop − 1` of an outline's `IN BATCHES OF n` part, and writes `ctx.workdir/part-<start>.jsonl`. The two share their code in one module. `cache=True`.
+- `ask_file` reads the document as text, sends it with the doc string as the instruction, and writes the answer to `ctx.workdir/answer.md`; `characters` is the answer's length. It is the way to give or get more than 64 KiB of text. `cache=True`.
+- `ask` fails with `Result.fail("the answer is N characters; use ask_file for long answers")` when its answer is over 64 KiB, instead of returning it.
+- `index_rows` of the 0.2.0 plan is gone: the core indexes list files itself.
 
 Dry outputs: `classify_slice` as `classify_rows`; `ask_file`: `answer` as for `classify_rows.output`, `characters: 0`.
 
-### The large example
+## Search and evaluation
 
-`examples/ticket-triage/features/triage-large.feature`, the feature of [core docs/19 · Each](https://github.com/iRavenIO/Skein/blob/main/docs/19-large-sources.md#each): `index_rows`, `Each part … In batches of 500` over `classify_slice`, then `join_files`. Its test generates a 20 000-row CSV in `tmp_path`.
+| Package | Name | Line | Capabilities | Outputs |
+|---|---|---|---|---|
+| ai | `index_documents` | `GIVEN the documents {docs:files}` | `search: build` | `index: File`, `documents: int` |
+| ai | `retrieve` | `GIVEN the {k:int} passages about {text} from {index:file}` | `search: query`; `files: write` | `file: File`, `sources: list[str]`, `best`: `text` |
+| data | `evaluate` | `THEN {output:file} is compared with {expected:file} by {key}` | `files: rows, writer` | `accuracy: dict`, `rows: int`, `missing: int`, `report: File` |
+
+- `index_documents` builds the index into `ctx.workdir` (`search.build`) and returns the file `search/terms.json` of it as `index`. `cache=True`: the same documents are indexed once, however many runs.
+- `retrieve` queries the folder of `index` (`search.query`), writes the passages to `ctx.workdir/passages.md`, each as `<passage source="…">…</passage>`, and returns that file, the sources in order, and the best passage's source as `best` (`""` when nothing matched). `k` has the rule `required|int|min:1|max:50`. `cache=True`.
+- `evaluate` compares an output file with a labelled file, both read with `files.rows` (CSV, TSV, JSONL):
+  - rows are matched by the column `key`; every other column both files have is compared, after trimming and in lower case;
+  - `accuracy` is column → the fraction of matched rows where the values are equal, rounded to 4 places; `rows` is the number of matched rows; `missing` the number of keys of `expected` that `output` lacks;
+  - `report` is `ctx.workdir/evaluation.jsonl`: one record per difference, `{key, column, expected, got}`, and one per missing key, `{key, missing: true}`;
+  - a key that appears twice in a file fails with `Result.fail`, naming the key and the file. It uses no model and does not cache.
 
 ## The example project: `examples/ticket-triage`
 
@@ -110,23 +148,69 @@ examples/ticket-triage/
 ├── skein.toml                # [use] both packages; files -> LocalFiles; model -> fake by default
 ├── config/drivers/model.yaml # model: <name>, used with the real binding
 ├── data/tickets.csv          # 24 invented tickets: id, text
+├── data/labels.csv           # the right label of each ticket: id, label
 ├── fixtures/model.yaml       # scripted answers for the fake
 ├── features/triage.feature
+├── features/triage-each.feature
+├── features/triage-large.feature
 └── tests/test_triage.py
 ```
 
 ```gherkin
-Feature: Triage support tickets
+FEATURE: Triage support tickets
 
-  Scenario: Main
-    Then count the rows of data/tickets.csv
-    Then classify each row of data/tickets.csv by text as one of bug, billing, question into triaged.jsonl
-    Then judge {classify_rows.counts} with the rubric
-      """
-      Pass if no single label has more than two thirds of the tickets.
-      """
+  WHEN the rows of data/tickets.csv are counted
+  AND each row of data/tickets.csv is classified by text as one of bug, billing, question into triaged.jsonl
+    AS [triage]
+  THEN {triage.output} is compared with data/labels.csv by id
+    AS [score]
+  AND {triage.counts} is judged with the rubric
+    """
+    Pass if no single label has more than two thirds of the tickets.
+    """
 ```
 
-The exact line syntax follows the core's [docs/04](https://github.com/iRavenIO/Skein/blob/main/docs/04-feature-language.md); if a literal above does not parse as written, the feature is adjusted to the language, never the other way.
+The same work, one ticket per pass, the shape a project uses when each ticket takes several steps of its own:
+
+```gherkin
+FEATURE: Triage support tickets, one at a time
+
+  RUN [Triage ticket]
+    AS [triage]
+  THEN {triage.results} are written to triaged.jsonl
+
+  SCENARIO OUTLINE: Triage ticket
+    WHEN {ticket.text} is classified as one of bug, billing, question
+      AS [label]
+    RETURN {label.label}
+
+    PER [ticket] IN {input.tickets}
+```
+
+`{triage.results}` is the list of labels in the order of the tickets. A project whose passes do more returns a `File` from each pass, and `write_rows` writes the rows of every file.
+
+The exact line syntax follows the core's [docs/04](https://github.com/iRavenIO/Skein/blob/main/docs/04-feature-language.md) as rewritten for 0.2.1; if a line above does not parse as written, the feature is adjusted to the language, never the other way, and the change is recorded.
 
 Running it with OpenAI: `skein run features/triage.feature --driver model=skein_drivers_model.openai:OpenAIModel` with `SKEIN_DRIVERS__MODEL__API_KEY` set. The run log is in `logs/triage/<run-id>.jsonl`.
+
+### The large example
+
+`examples/ticket-triage/features/triage-large.feature`: an outline straight over the CSV, 500 rows per pass, and the parts joined.
+
+```gherkin
+FEATURE: Triage a large ticket file
+
+  RUN [Triage part]
+    AS [triage]
+  THEN the files {triage.results} are joined into triaged.jsonl
+
+  SCENARIO OUTLINE: Triage part
+    WHEN each row of the part {part} is classified by text as one of bug, billing, question
+      AS [classified]
+    RETURN {classified.output}
+
+    PER [part] IN {input.tickets}
+      IN BATCHES OF 500
+```
+
+Its test generates a 20 000-row CSV in `tmp_path`.
