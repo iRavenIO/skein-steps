@@ -2,7 +2,7 @@
 
 Result: the five steps of `skein-steps-data`, each with unit tests on a fake and a feature test on `LocalFiles`.
 
-Read first: [docs/steps.md · skein-steps-data](../docs/steps.md#skein-steps-data), core `docs/05-steps.md`, `../skein-drivers/docs/files.md`.
+Read first: [docs/steps.md · skein-steps-data](../docs/steps.md#skein-steps-data), core `docs/05-steps.md`, `../Drivers/docs/files.md`.
 
 ---
 

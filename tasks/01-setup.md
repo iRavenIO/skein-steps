@@ -1,6 +1,6 @@
 # Stage 1 · Setup
 
-Read first: [docs/layout.md](../docs/layout.md), [CONTRIBUTING.md](../CONTRIBUTING.md), `templates/package/`, `../Skein/docs/18-interface-and-packages.md`, `../skein-drivers/tasks/01-setup.md` (the same setup, done once already: copy its shape, not its content).
+Read first: [docs/layout.md](../docs/layout.md), [CONTRIBUTING.md](../CONTRIBUTING.md), `templates/package/`, `../Core/docs/18-interface-and-packages.md`, `../Drivers/tasks/01-setup.md` (the same setup, done once already: copy its shape, not its content).
 
 ---
 
