@@ -4,15 +4,17 @@ A step is one line of a Skein feature file, implemented in one Python file. Step
 
 ## Steps
 
+0. **Ask whether it belongs here.** A package step is one that many projects would write the same way. Logic that belongs to one problem goes in that project's `steps/` folder instead ([docs/steps.md · What belongs in a package](docs/steps.md#what-belongs-in-a-package)).
 1. **Create the file** in an existing package:
    ```console
    uv run python scripts/new.py step ai summarize
    ```
    This writes `packages/ai/src/skein_steps_ai/summarize.py` and `packages/ai/tests/test_summarize.py` from the template, and registers the module in the package's `skein.steps` entry points. For a new group of steps, create a package first: `uv run python scripts/new.py package <name>`.
-2. **Write the pattern**: the sentence after the keyword, with typed parameters (`{n:int}`, `{labels:list}`, `{f:file}`, …). Read it aloud in a feature line: it should say what happens. Check the catalog for a step that already does it: `uv run skein catalog`.
+2. **Choose the keyword and write the pattern**: `@given` for what is there, `@when` for an action, `@then` for a result. The pattern is the sentence after the keyword, with typed parameters (`{n:int}`, `{labels:list}`, `{f:file}`, …), in the passive when the step acts on a value (`{text} is classified as one of {labels:list}`). Read it aloud in a feature line, keyword in capitals: it should say what happens. Check the catalog for a step that already does it: `uv run skein catalog`.
 3. **Fill the fields**:
    - a docstring (the catalog's description) and `params` with one description per parameter;
-   - `outputs` with types, `codes` for outcomes a feature routes on (`2: rejected`);
+   - `outputs` with types, or with validation rules when their shape is fixed (`"score": "required|number|min:0|max:1"`); `rules` for parameters with a fixed shape; `codes` for outcomes a feature routes on (`2: rejected`);
+   - `cache=True` when the step calls a model or a search: its result depends only on its parameters;
    - `drivers`: each driver binding name and exactly the capabilities the step calls. The step's safety follows from them;
    - `examples`: at least one real line;
    - `dry_outputs` when a dry run would skip the step (any capability that is not read-only, such as every `model` call).

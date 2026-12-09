@@ -17,12 +17,14 @@ Steps/
 ├── tasks/
 ├── packages/
 │   ├── data/
-│   │   ├── pyproject.toml      # skein-steps-data: skein>=0.2,<1, skein-drivers-files>=0.1,<1
-│   │   ├── src/skein_steps_data/   read_rows.py, read_document.py, count_rows.py, list_files.py, write_rows.py
+│   │   ├── pyproject.toml      # skein-steps-data: skein>=0.2.1,<1, skein-drivers-files>=0.1,<1
+│   │   ├── src/skein_steps_data/   read_rows.py, read_document.py, count_rows.py, list_files.py, write_rows.py,
+│   │   │                           index_files.py, join_files.py, hash_chunk.py, combine_hashes.py, evaluate.py
 │   │   └── tests/
 │   └── ai/
-│       ├── pyproject.toml      # skein-steps-ai: skein, skein-drivers-files, skein-drivers-model (no provider extra)
-│       ├── src/skein_steps_ai/     ask.py, classify.py, extract.py, judge.py, classify_rows.py
+│       ├── pyproject.toml      # skein-steps-ai: skein, skein-drivers-files, skein-drivers-model (no provider extra), skein-drivers-search
+│       ├── src/skein_steps_ai/     ask.py, classify.py, extract.py, judge.py, classify_rows.py, classify_slice.py,
+│       │                           ask_file.py, index_documents.py, retrieve.py
 │       └── tests/
 └── examples/
     └── ticket-triage/          # a Skein project, not a package
@@ -38,13 +40,16 @@ Entry points: each package registers its step modules in the group `skein.steps`
 skein = { path = "../Core", editable = true }
 skein-drivers-files = { path = "../Drivers/packages/files", editable = true }
 skein-drivers-model = { path = "../Drivers/packages/model", editable = true }
+skein-drivers-search = { path = "../Drivers/packages/search", editable = true }
 ```
 
 The example's tests install the `openai` extra only for the optional live test. CI checks out all three repositories side by side, as in skein-drivers. They are public, so no token is needed.
 
 ## Rules
 
-- Every package follows [core docs/18](https://github.com/iRavenIO/Skein/blob/main/docs/18-interface-and-packages.md): `SKEIN_INTERFACE = 0` in its `__init__.py`, major version 0, `skein>=0.2,<1`, checked by `skein lint`.
+- Every package follows [core docs/18](https://github.com/iRavenIO/Skein/blob/main/docs/18-interface-and-packages.md): `SKEIN_INTERFACE = 0` in its `__init__.py`, major version 0, `skein>=0.2.1,<1`, checked by `skein lint`.
+- **What belongs in a package**: only steps many projects would write the same way ([docs/steps.md · What belongs in a package](steps.md#what-belongs-in-a-package)). A step never reads or writes data except through a driver, inside its job; the engine never touches data.
+- Feature files in tests, docs and examples use the core's language of 0.2.1 (keywords in capitals, `{…}` values, `[…]` names).
 - Packages and steps are created with `scripts/new.py`, never from scratch.
 
 - A step package depends on driver **contracts** (for types such as `Completion`), never on a provider SDK.

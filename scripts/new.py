@@ -63,17 +63,17 @@ def new_step(package: str, step: str) -> int:
         source.replace('"echo {text}"', f'"{step.replace("_", " ")} {{text}}"')
         .replace("def echo(", f"def {step}(")
         .replace('"echo"', f'"{step}"')
-        .replace("Then echo", f"Then {step.replace('_', ' ')}"),
+        .replace("THEN echo", f"THEN {step.replace('_', ' ')}"),
         encoding="utf-8",
     )
     test_source = (TEMPLATE / "tests" / "test_echo.py").read_text(encoding="utf-8")
     test.write_text(
         test_source.replace("skein_steps_example", f"skein_steps_{package}")
         .replace('"echo.py"', f'"{step}.py"')
-        .replace("Then echo", f"Then {step.replace('_', ' ')}")
+        .replace("THEN echo", f"THEN {step.replace('_', ' ')}")
         .replace('outputs("echo")', f'outputs("{step}")')
         .replace("def test_echo_gives", f"def test_{step}_gives")
-        .replace("Feature: Echo", f"Feature: {step}"),
+        .replace("FEATURE: Echo", f"FEATURE: {step}"),
         encoding="utf-8",
     )
     pyproject = folder / "pyproject.toml"
