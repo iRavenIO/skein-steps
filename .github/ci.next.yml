@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    defaults:
+      run:
+        working-directory: Steps
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Steps
+      - uses: actions/checkout@v4
+        with:
+          repository: iRavenIO/Skein
+          path: Core
+      - uses: actions/checkout@v4
+        with:
+          repository: iRavenIO/skein-drivers
+          path: Drivers
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: uv sync --all-extras --frozen
+      - name: Check (style, types, tests without network, interface rules, wiki)
+        run: make check
