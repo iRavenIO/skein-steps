@@ -1,0 +1,49 @@
+# ticket-triage
+
+A Skein project that reads support tickets from a CSV, asks a model to label each one, compares the labels with the right ones, and has a judge look at the result. It uses `skein-steps-data` and `skein-steps-ai`.
+
+| Path | What |
+|---|---|
+| `data/tickets.csv`, `data/labels.csv` | 24 invented tickets (`id`, `text`) and their right labels |
+| `fixtures/model.yaml` | the answers of the fake model (two are wrong on purpose) |
+| `features/triage.feature` | all rows in one step: count, classify, compare, judge |
+| `features/triage-each.feature` | one ticket per pass, for projects where each ticket takes several steps |
+| `features/triage-small.feature` | the first six tickets, for a cheap run on a real model |
+| `config/drivers/model.yaml` | the settings of the real model (commented out) |
+
+## Run it on fakes (no key, about a minute)
+
+```console
+uv sync --all-extras                 # in the repository that holds this folder
+cd examples/ticket-triage
+skein run features/triage.feature
+skein run features/triage-each.feature --input tickets=data/tickets.csv
+```
+
+`evaluate` finds the two wrong labels: accuracy 22/24 for `label`, and a report with tickets 5 and 17.
+
+## Run it on OpenAI
+
+1. In `config/drivers/model.yaml` remove the `#` and replace the placeholder with a model name you may use.
+2. Put the key in the environment (it is a secret and is read from nowhere else):
+
+```console
+export SKEIN_DRIVERS__MODEL__API_KEY=...
+skein config model                   # shows every setting and where it came from
+skein run features/triage-small.feature --driver model=skein_drivers_model.openai:OpenAIModel
+```
+
+Start with `triage-small.feature`: six tickets, seven calls. `skein run … --dry-run` plans the run and skips every step that calls a model.
+
+## Where things are
+
+- The files a run writes are in `.runs/<run-id>/steps/`; `skein runs` lists the runs and their ids.
+- The run log is `logs/triage/<run-id>.jsonl`: one line per event, with the records of the drivers (at `debug`: `SKEIN_SERVICES__LOG__LEVEL=debug`).
+- A run that stopped can be continued: `skein resume <run-id>`.
+
+## Tests
+
+```console
+uv run pytest examples/ticket-triage -q          # on fakes
+uv run pytest examples/ticket-triage -m live     # one run on a real model; needs the key and a model name
+```

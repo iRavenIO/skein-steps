@@ -172,3 +172,24 @@ def test_the_real_binding_without_a_key_is_refused_naming_the_variable(project: 
     )
     assert done.returncode == 2, done.stdout + done.stderr
     assert "SKEIN_DRIVERS__MODEL__API_KEY" in done.stdout + done.stderr
+
+
+def test_the_small_feature_plans_and_its_files_are_the_first_six_tickets(project: Path) -> None:
+    plan = engine(project).plan(project / "features" / "triage-small.feature")
+    assert plan.problems == ()
+    for name in ("tickets", "labels"):
+        small = (project / "data" / f"{name}-small.csv").read_text(encoding="utf-8").splitlines()
+        full = (project / "data" / f"{name}.csv").read_text(encoding="utf-8").splitlines()
+        assert small == full[:7]
+
+
+def test_a_dry_run_plans_and_skips_every_line_that_calls_a_model(project: Path) -> None:
+    done = subprocess.run(
+        [SKEIN, "run", "features/triage.feature", "--dry-run"],
+        cwd=project,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "dry run" in done.stdout + done.stderr

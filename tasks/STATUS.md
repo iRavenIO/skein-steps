@@ -22,7 +22,7 @@ Tick a task only when it is done ([README.md](README.md#working-rules)).
 ## Stage 4 · The ticket-triage example
 
 - [x] T4.1 · The project
-- [ ] T4.2 · The README and a live run
+- [x] T4.2 · The README and a live run
 
 ## Stage 5 · Large sources
 
