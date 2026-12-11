@@ -41,6 +41,16 @@ Start with `triage-small.feature`: six tickets, seven calls. `skein run … --dr
 - The run log is `logs/triage/<run-id>.jsonl`: one line per event, with the records of the drivers (at `debug`: `SKEIN_SERVICES__LOG__LEVEL=debug`).
 - A run that stopped can be continued: `skein resume <run-id>`.
 
+## A large file
+
+`features/triage-large.feature` is the same work for a file too big to treat in one step: an outline straight over the CSV, 500 rows per pass, and the parts joined into one file. No step prepares the file: the core indexes it, and each pass reads only its rows.
+
+```console
+skein run features/triage-large.feature --input tickets=data/big.csv
+```
+
+A run that stops half way is continued with `skein resume <run-id>`: the passes that are done are not run again, and the model is not asked about their rows. (The result cache is on by default and also spares the rows of a rerun.)
+
 ## Tests
 
 ```console
