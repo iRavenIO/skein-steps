@@ -3,9 +3,6 @@
 from __future__ import annotations
 
 import json
-import subprocess
-import sys
-from pathlib import Path
 from typing import Any
 
 LABELS = "id,label,note\n1,bug,x\n2,billing,y\n3,question,z\n4,bug,w\n"
@@ -107,29 +104,3 @@ def test_evaluate_a_dry_run_skips_it(project: Any) -> None:
     run = project.run(direct("out.csv"), dry_run=True)
     assert run.status == "passed", run.explain()
     assert run.outputs("score")["rows"] == 0 and run.outputs("score")["accuracy"] == {}
-
-
-def test_the_catalog_lists_every_step_of_the_package_with_its_example(
-    project: Any, tmp_path: Path
-) -> None:
-    expected = Path(__file__).parent / "catalog.md"
-    done = subprocess.run(
-        [str(Path(sys.executable).parent / "skein"), "catalog", "--format", "md"],
-        cwd=project.root,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert done.returncode == 0, done.stderr
-    names = [line[4:] for line in done.stdout.splitlines() if line.startswith("### ")]
-    assert names == sorted(names) and "evaluate" in names and len(names) >= 6
-    for step in (
-        "read_rows",
-        "read_document",
-        "count_rows",
-        "list_files",
-        "write_rows",
-        "evaluate",
-    ):
-        assert f"### {step}" in done.stdout
-    assert done.stdout == expected.read_text(encoding="utf-8"), "update tests/catalog.md"

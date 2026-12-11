@@ -26,7 +26,7 @@ Tick a task only when it is done ([README.md](README.md#working-rules)).
 
 ## Stage 5 · Large sources
 
-- [ ] T5.1 · `index_files`
+- [x] T5.1 · `index_files`
 - [ ] T5.2 · `join_files`, `hash_chunk`, `combine_hashes`
 - [ ] T5.3 · `classify_slice`
 - [ ] T5.4 · `ask_file`, and the limit of `ask`

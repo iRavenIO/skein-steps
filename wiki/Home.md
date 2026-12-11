@@ -15,6 +15,7 @@ None.
 - [`count_rows`](step-count_rows.md): Count the items of a list file by streaming it: memory does not grow with the file.
 - [`evaluate`](step-evaluate.md): Compare an output file with a labelled file. Rows are matched by `key`; every other
 - [`extract`](step-extract.md): Extract named values from a text with a model.
+- [`index_files`](step-index_files.md): List the files that match a glob, write their sorted paths one per line, and give the
 - [`judge`](step-judge.md): Judge a value with a rubric (the doc string of the line). Code 2 when it fails.
 - [`list_files`](step-list_files.md): Give the sorted paths of the files that match a glob.
 - [`read_document`](step-read_document.md): Give the mapping in a JSON or YAML file. A file that holds a list is for `read_rows`.

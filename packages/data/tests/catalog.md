@@ -45,6 +45,26 @@ Compare an output file with a labelled file. Rows are matched by `key`; every ot
 - Safe: yes
 - Id: `skein_steps_data.evaluate:evaluate`
 
+### index_files
+
+    GIVEN an index of the files matching data/scans/**/*.png
+
+List the files that match a glob, write their sorted paths one per line, and give the
+
+| Parameter | Type | Description |
+|---|---|---|
+| pattern | str | A glob, relative to the `root` of the files driver; `**` for any depth. |
+
+| Output | Type |
+|---|---|
+| rows | Rows |
+| count | int |
+
+- Codes: 0 ok, 1 failed
+- Drivers: files (list, write, index)
+- Safe: yes
+- Id: `skein_steps_data.index_files:index_files`
+
 ### list_files
 
     GIVEN the files matching docs/*.md
