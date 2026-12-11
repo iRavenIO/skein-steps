@@ -8,9 +8,12 @@ from pathlib import Path
 from typing import Any
 
 STEPS = (
+    "combine_hashes",
     "count_rows",
     "evaluate",
+    "hash_chunk",
     "index_files",
+    "join_files",
     "list_files",
     "read_document",
     "read_rows",

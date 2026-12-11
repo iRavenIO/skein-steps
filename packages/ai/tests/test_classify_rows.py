@@ -62,6 +62,7 @@ def test_classify_rows_a_row_without_the_column_fails_naming_the_row(
     run = project.run(LINE, drivers={"model": model})
     assert run.status == "failed" and "row 1 has no column 'text'" in run.explain()
     assert model.calls == []
+    assert run.dir is not None and not list(run.dir.rglob("out.jsonl"))
 
 
 def test_classify_rows_a_retryable_error_on_row_3_is_tried_again_for_that_row(
@@ -124,6 +125,7 @@ def test_classify_rows_a_label_outside_the_list_fails_naming_the_row(
     run = project.run(LINE, drivers={"model": model})
     assert run.status == "failed"
     assert "row 2: the model answered spam, not one of bug, billing, question" in run.explain()
+    assert run.dir is not None and not list(run.dir.rglob("out.jsonl"))  # row 1 was not kept
 
 
 def test_classify_rows_a_csv_output_and_the_format_follows_the_name(

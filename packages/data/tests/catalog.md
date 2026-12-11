@@ -2,6 +2,25 @@
 
 ## Task
 
+### combine_hashes
+
+    THEN the hashes {hashed.results} are combined
+
+Give the SHA-256 of the chunk hashes joined in order. It is a hash of the list of chunk
+
+| Parameter | Type | Description |
+|---|---|---|
+| hashes | list | The hashes to combine, in order: the results of an outline of `hash_chunk`. |
+
+| Output | Type |
+|---|---|
+| sha256 | str |
+
+- Codes: 0 ok, 1 failed
+- Drivers: none
+- Safe: yes
+- Id: `skein_steps_data.combine_hashes:combine_hashes`
+
 ### count_rows
 
     WHEN the rows of data/tickets.csv are counted
@@ -45,6 +64,25 @@ Compare an output file with a labelled file. Rows are matched by `key`; every ot
 - Safe: yes
 - Id: `skein_steps_data.evaluate:evaluate`
 
+### hash_chunk
+
+    WHEN {piece} is hashed
+
+Give the SHA-256 (hex) of the bytes of a chunk, read in blocks.
+
+| Parameter | Type | Description |
+|---|---|---|
+| piece | chunk | The chunk to hash: the item of an outline with `IN CHUNKS OF`. |
+
+| Output | Type |
+|---|---|
+| sha256 | str |
+
+- Codes: 0 ok, 1 failed
+- Drivers: files (read_range)
+- Safe: yes
+- Id: `skein_steps_data.hash_chunk:hash_chunk`
+
 ### index_files
 
     GIVEN an index of the files matching data/scans/**/*.png
@@ -64,6 +102,27 @@ List the files that match a glob, write their sorted paths one per line, and giv
 - Drivers: files (list, write, index)
 - Safe: yes
 - Id: `skein_steps_data.index_files:index_files`
+
+### join_files
+
+    THEN the files {triage.results} are joined into triaged.jsonl
+
+Stream the parts, in order, into one file in the work directory: jsonl and text line
+
+| Parameter | Type | Description |
+|---|---|---|
+| parts | files | The files to join, in order: for example the results of an outline whose passes return files. A failed pass (null) is skipped. |
+| name | str | The name of the file to write, not a path. Its extension is the format of the parts. |
+
+| Output | Type |
+|---|---|
+| output | File |
+| count | int |
+
+- Codes: 0 ok, 1 failed
+- Drivers: files (rows, writer)
+- Safe: yes
+- Id: `skein_steps_data.join_files:join_files`
 
 ### list_files
 

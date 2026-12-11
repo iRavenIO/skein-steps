@@ -13,6 +13,7 @@ from typing import Any
 from skein import File, Result
 from skein.sdk.driver import DriverError
 
+from skein_steps_ai.failing import Failed
 from skein_steps_ai.prompts import check_labels, label_schema, tag
 
 # Seconds before the first retry of a row; the wait doubles at each further retry. Tests set it
@@ -41,22 +42,25 @@ def classify_stream(
     schema = label_schema(labels)
     counts: Counter[str] = Counter()
     done = 0
-    with ctx.drivers.files.writer(str(target)) as out:
-        for number, row in enumerate(rows, start=first_row):
-            if not isinstance(row, dict) or column not in row:
-                return Result.fail(f"row {number} has no column {column!r}")
-            answer = _ask(ctx, row[column], labels, schema, system, row_attempts, number)
-            label = answer.data.get("label") if isinstance(answer.data, dict) else None
-            if label not in labels:
-                return Result.fail(
-                    f"row {number}: the model answered {label}, not one of {', '.join(labels)}"
-                )
-            out.write({**row, "label": label, "reason": str(answer.data.get("reason", ""))})
-            counts[label] += 1
-            done += 1
-            ctx.log.debug("row classified", row=number, label=label)
-            if done % REPORT_EVERY == 0:
-                ctx.log.info("rows classified", rows=done)
+    try:
+        with ctx.drivers.files.writer(str(target)) as out:
+            for number, row in enumerate(rows, start=first_row):
+                if not isinstance(row, dict) or column not in row:
+                    raise Failed(f"row {number} has no column {column!r}")
+                answer = _ask(ctx, row[column], labels, schema, system, row_attempts, number)
+                label = answer.data.get("label") if isinstance(answer.data, dict) else None
+                if label not in labels:
+                    raise Failed(
+                        f"row {number}: the model answered {label}, not one of {', '.join(labels)}"
+                    )
+                out.write({**row, "label": label, "reason": str(answer.data.get("reason", ""))})
+                counts[label] += 1
+                done += 1
+                ctx.log.debug("row classified", row=number, label=label)
+                if done % REPORT_EVERY == 0:
+                    ctx.log.info("rows classified", rows=done)
+    except Failed as error:
+        return Result.fail(str(error))
     ctx.log.info("rows classified", rows=done)
     return Result(0, outputs={"output": File(target), "rows": done, "counts": dict(counts)})
 

@@ -69,6 +69,7 @@ def test_evaluate_a_key_twice_in_either_file_fails_naming_the_key_and_the_file(
     run = project.run("  THEN data/out.csv is compared with data/twice.csv by id\n    AS [score]\n")
     assert run.status == "failed" and "is twice in twice.csv" in run.explain()
     assert run.dir is not None and len(list(run.dir.glob("steps/*-score/attempt-*"))) == 1
+    assert not list(run.dir.rglob("evaluation.jsonl"))  # a failed line leaves no report
 
 
 def test_evaluate_a_row_without_the_key_fails_naming_the_row(project: Any) -> None:

@@ -5,6 +5,8 @@ from typing import Any
 
 from skein import File, Result, then
 
+from skein_steps_data.failing import Failed
+
 
 @then(
     "{rows:json} are written to {name}",
@@ -34,13 +36,16 @@ def write_rows(ctx: Any, rows: list[Any], name: str) -> Result:
     if skipped:
         ctx.log.warning("failed passes skipped", skipped=skipped)
     count = 0
-    with files.writer(str(target)) as out:
-        for item in rows:
-            if item is None:
-                continue
-            if not isinstance(item, File):
-                return Result.fail("a list of files may hold only files and nulls")
-            for row in files.rows(str(item.path)):
-                out.write(row)
-                count += 1
+    try:
+        with files.writer(str(target)) as out:
+            for item in rows:
+                if item is None:
+                    continue
+                if not isinstance(item, File):
+                    raise Failed("a list of files may hold only files and nulls")
+                for row in files.rows(str(item.path)):
+                    out.write(row)
+                    count += 1
+    except Failed as error:
+        return Result.fail(str(error))
     return Result(0, outputs={"file": File(target), "count": count})

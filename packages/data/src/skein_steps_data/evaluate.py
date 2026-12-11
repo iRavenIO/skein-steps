@@ -6,6 +6,8 @@ from typing import Any
 
 from skein import File, Result, then
 
+from skein_steps_data.failing import Failed
+
 
 def _text(value: Any) -> str:
     """A value as it is compared: text, trimmed, lower case (`None` is empty)."""
@@ -41,34 +43,37 @@ def evaluate(ctx: Any, output: File, expected: File, key: str) -> Result:
     right: dict[str, int] = {}
     total: dict[str, int] = {}
     matched = 0
-    with files.writer(str(ctx.workdir / "evaluation.jsonl")) as report:
-        for number, row in enumerate(files.rows(str(output.path)), start=1):
-            if not isinstance(row, dict) or key not in row:
-                return Result.fail(f"row {number} of {output.name} has no column {key!r}")
-            name = _text(row[key])
-            if name in seen:
-                return Result.fail(f"the key {row[key]!r} is twice in {output.name}")
-            seen.add(name)
-            wanted = labelled.get(name)
-            if wanted is None:
-                continue  # a row the labelled file does not know
-            matched += 1
-            for column in (c for c in row if c != key and c in wanted):
-                total[column] = total.get(column, 0) + 1
-                if _text(row[column]) == _text(wanted[column]):
-                    right[column] = right.get(column, 0) + 1
-                else:
-                    report.write(
-                        {
-                            "key": row[key],
-                            "column": column,
-                            "expected": wanted[column],
-                            "got": row[column],
-                        }
-                    )
-        missing = [name for name in labelled if name not in seen]
-        for name in missing:
-            report.write({"key": labelled[name][key], "missing": True})
+    try:
+        with files.writer(str(ctx.workdir / "evaluation.jsonl")) as report:
+            for number, row in enumerate(files.rows(str(output.path)), start=1):
+                if not isinstance(row, dict) or key not in row:
+                    raise Failed(f"row {number} of {output.name} has no column {key!r}")
+                name = _text(row[key])
+                if name in seen:
+                    raise Failed(f"the key {row[key]!r} is twice in {output.name}")
+                seen.add(name)
+                wanted = labelled.get(name)
+                if wanted is None:
+                    continue  # a row the labelled file does not know
+                matched += 1
+                for column in (c for c in row if c != key and c in wanted):
+                    total[column] = total.get(column, 0) + 1
+                    if _text(row[column]) == _text(wanted[column]):
+                        right[column] = right.get(column, 0) + 1
+                    else:
+                        report.write(
+                            {
+                                "key": row[key],
+                                "column": column,
+                                "expected": wanted[column],
+                                "got": row[column],
+                            }
+                        )
+            missing = [name for name in labelled if name not in seen]
+            for name in missing:
+                report.write({"key": labelled[name][key], "missing": True})
+    except Failed as error:
+        return Result.fail(str(error))
     accuracy = {c: round(right.get(c, 0) / total[c], 4) for c in total}
     ctx.log.info("compared", rows=matched, missing=len(missing))
     return Result(
