@@ -126,7 +126,7 @@ Dry outputs: `classify_slice` as `classify_rows`; `ask_file`: `answer` as for `c
 
 | Package | Name | Line | Capabilities | Outputs |
 |---|---|---|---|---|
-| ai | `index_documents` | `GIVEN the documents {docs:files}` | `search: build` | `index: File`, `documents: int` |
+| ai | `index_documents` | `GIVEN the documents {docs:files}` | `search: build` | `index: File`, `passages: File`, `documents: int` |
 | ai | `retrieve` | `GIVEN the {k:int} passages about {text} from {index:file}` | `search: query`; `files: write` | `file: File`, `sources: list[str]`, `best`: `text` |
 | data | `evaluate` | `THEN {output:file} is compared with {expected:file} by {key}` | `files: rows, writer` | `accuracy: dict`, `rows: int`, `missing: int`, `report: File` |
 

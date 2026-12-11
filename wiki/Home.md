@@ -19,10 +19,12 @@ None.
 - [`evaluate`](step-evaluate.md): Compare an output file with a labelled file. Rows are matched by `key`; every other
 - [`extract`](step-extract.md): Extract named values from a text with a model.
 - [`hash_chunk`](step-hash_chunk.md): Give the SHA-256 (hex) of the bytes of a chunk, read in blocks.
+- [`index_documents`](step-index_documents.md): Index documents for `retrieve`. The index is a folder of two files; `index` is the file
 - [`index_files`](step-index_files.md): List the files that match a glob, write their sorted paths one per line, and give the
 - [`join_files`](step-join_files.md): Stream the parts, in order, into one file in the work directory: jsonl and text line
 - [`judge`](step-judge.md): Judge a value with a rubric (the doc string of the line). Code 2 when it fails.
 - [`list_files`](step-list_files.md): Give the sorted paths of the files that match a glob.
 - [`read_document`](step-read_document.md): Give the mapping in a JSON or YAML file. A file that holds a list is for `read_rows`.
 - [`read_rows`](step-read_rows.md): Give every item of a list file. For small files: the outputs are limited to
+- [`retrieve`](step-retrieve.md): Find the passages of the indexed documents that best match a text. They are written to
 - [`write_rows`](step-write_rows.md): Write a list to a file in the work directory; the format follows the extension.

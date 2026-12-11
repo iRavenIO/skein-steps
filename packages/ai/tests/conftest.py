@@ -39,9 +39,11 @@ class Project:
         (root / "fixtures").mkdir(exist_ok=True)
         (root / "fixtures" / "model.yaml").write_text("answers: {}\n")
         (root / "skein.toml").write_text(
-            '[skein]\nfeatures = "features/"\n\n[use]\nsteps = ["skein-steps-ai"]\n\n'
+            '[skein]\nfeatures = "features/"\n\n'
+            '[use]\nsteps = ["skein-steps-ai", "skein-steps-data"]\n\n'
             f'[drivers.model]\nuse = "{MODEL}"\ncontract = "skein_drivers_model:Model"\n\n'
-            '[drivers.files]\nuse = "skein_drivers_files:LocalFiles"\n'
+            '[drivers.files]\nuse = "skein_drivers_files:LocalFiles"\n\n'
+            '[drivers.search]\nuse = "skein_drivers_search.local:LocalSearch"\n'
         )
 
     def write(self, name: str, content: str | bytes) -> Path:
@@ -64,7 +66,8 @@ class Project:
         config = self.root / "skein.toml"
         config.write_text(
             config.read_text().replace(
-                'steps = ["skein-steps-ai"]', 'steps = ["steps/", "skein-steps-ai"]'
+                'steps = ["skein-steps-ai", "skein-steps-data"]',
+                'steps = ["steps/", "skein-steps-ai", "skein-steps-data"]',
             )
         )
 

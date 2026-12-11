@@ -8,6 +8,8 @@ requires-python = ">=3.11"
 dependencies = ["skein>=0.2.1,<1", "skein-drivers-files>=0.1,<1", "skein-drivers-model>=0.1,<1", "skein-drivers-search>=0.1,<1"]
 
 [project.entry-points."skein.steps"]
+retrieve = "skein_steps_ai.retrieve"
+index_documents = "skein_steps_ai.index_documents"
 ask_file = "skein_steps_ai.ask_file"
 classify_slice = "skein_steps_ai.classify_slice"
 classify_rows = "skein_steps_ai.classify_rows"
