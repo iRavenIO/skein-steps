@@ -1,20 +1,20 @@
-# Step `ai_echo`
+# Step `ask`
 
-`THEN ai echo {text}`
+`WHEN the model is asked {prompt}`
 
-Give the text back as an output.
+Ask a model a question and give its answer as text (up to 64 KiB).
 
 ## Parameters
 
 | Name | Type | Description |
 |---|---|---|
-| `text` | str | The text to give back. |
+| `prompt` | str | The question or instruction for the model. |
 
 ## Outputs
 
 | Name | Type |
 |---|---|
-| `text` | str |
+| `answer` | str |
 
 ## Codes
 
@@ -22,7 +22,7 @@ None besides 0 (ok) and 1 (failed).
 
 ## Drivers
 
-None.
+- `model`: `complete`
 
 Safe: yes
 
@@ -32,12 +32,14 @@ Timeout: 300 s
 
 ## Dry outputs
 
-None.
+```json
+{"answer": ""}
+```
 
 ## Examples
 
 ```gherkin
-THEN ai echo hello
+WHEN the model is asked What is a good name for a cat?
 ```
 
 Package `skein-steps-ai` · interface 0

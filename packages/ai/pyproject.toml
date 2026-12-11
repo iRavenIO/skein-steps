@@ -8,7 +8,9 @@ requires-python = ">=3.11"
 dependencies = ["skein>=0.2.1,<1", "skein-drivers-files>=0.1,<1", "skein-drivers-model>=0.1,<1", "skein-drivers-search>=0.1,<1"]
 
 [project.entry-points."skein.steps"]
-ai_echo = "skein_steps_ai.ai_echo"
+extract = "skein_steps_ai.extract"
+classify = "skein_steps_ai.classify"
+ask = "skein_steps_ai.ask"
 
 [build-system]
 requires = ["hatchling"]

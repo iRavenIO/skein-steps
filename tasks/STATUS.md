@@ -15,7 +15,7 @@ Tick a task only when it is done ([README.md](README.md#working-rules)).
 
 ## Stage 3 · The AI steps
 
-- [ ] T3.1 · Ask, classify, extract
+- [x] T3.1 · Ask, classify, extract
 - [ ] T3.2 · Judge
 - [ ] T3.3 · Classify rows
 
