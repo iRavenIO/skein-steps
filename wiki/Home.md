@@ -12,6 +12,7 @@ None.
 - [`ask`](step-ask.md): Ask a model a question and give its answer as text (up to 64 KiB).
 - [`classify`](step-classify.md): Classify a text as one of a list of labels with a model.
 - [`classify_rows`](step-classify_rows.md): Classify every row of a file with a model and write the rows with a label and a reason.
+- [`classify_slice`](step-classify_slice.md): Classify the rows of one part of a large file (a pass of an outline over batches).
 - [`combine_hashes`](step-combine_hashes.md): Give the SHA-256 of the chunk hashes joined in order. It is a hash of the list of chunk
 - [`count_rows`](step-count_rows.md): Count the items of a list file by streaming it: memory does not grow with the file.
 - [`evaluate`](step-evaluate.md): Compare an output file with a labelled file. Rows are matched by `key`; every other
