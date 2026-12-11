@@ -10,4 +10,7 @@ None.
 ## Task steps
 
 - [`ai_echo`](step-ai_echo.md): Give the text back as an output.
-- [`data_echo`](step-data_echo.md): Give the text back as an output.
+- [`count_rows`](step-count_rows.md): Count the items of a list file by streaming it: memory does not grow with the file.
+- [`list_files`](step-list_files.md): Give the sorted paths of the files that match a glob.
+- [`read_document`](step-read_document.md): Give the mapping in a JSON or YAML file. A file that holds a list is for `read_rows`.
+- [`read_rows`](step-read_rows.md): Give every item of a list file. For small files: the outputs are limited to

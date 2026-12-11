@@ -17,7 +17,7 @@ So a package stays small, and a feature stays a readable plan: generic lines fro
 
 ## Rules for every step here
 
-- **Keyword.** A step that gives what is there is a `@given` step (`GIVEN the rows of …`); one that does something is a `@when` step (`WHEN … is classified …`); one that checks or delivers a result is a `@then` step (`THEN … is judged …`). The three are the same kind to the core; the choice is for the reader.
+- **Keyword.** A step that gives what is there is a `@given` step (`GIVEN the rows read from …`); one that does something is a `@when` step (`WHEN … is classified …`); one that checks or delivers a result is a `@then` step (`THEN … is judged …`). The three are the same kind to the core; the choice is for the reader.
 - **Patterns are sentences.** A pattern reads as a sentence after its keyword, in the passive when the step acts on a value: `{text} is classified as one of {labels:list}`.
 - **Safe.** Every capability a step declares is read-only or idempotent ([skein-drivers docs](https://github.com/iRavenIO/skein-drivers)), so every step is safe: retried and re-run on resume.
 - **Rules.** Parameters and outputs with a fixed shape declare validation rules ([core docs/20 · Validation rules](https://github.com/iRavenIO/Skein/blob/main/docs/20-language-0.2.1.md#validation-rules)), so the core checks them and the step code does not.
@@ -30,7 +30,7 @@ So a package stays small, and a feature stays a readable plan: generic lines fro
 
 | Name | Line | Capabilities | Outputs |
 |---|---|---|---|
-| `read_rows` | `GIVEN the rows of {data:file}` | `files: rows` | `rows: list` |
+| `read_rows` | `GIVEN the rows read from {data:file}` | `files: rows` | `rows: list` |
 | `read_document` | `GIVEN the document {data:file}` | `files: read` | `document: dict` |
 | `count_rows` | `WHEN the rows of {data:file} are counted` | `files: rows` | `count: int` |
 | `list_files` | `GIVEN the files matching {pattern}` | `files: list` | `paths: list` |
