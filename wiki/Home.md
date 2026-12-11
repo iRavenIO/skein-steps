@@ -10,6 +10,7 @@ None.
 ## Task steps
 
 - [`ask`](step-ask.md): Ask a model a question and give its answer as text (up to 64 KiB).
+- [`ask_file`](step-ask_file.md): Ask a model about a text file; the instruction is the doc string of the line, and the
 - [`classify`](step-classify.md): Classify a text as one of a list of labels with a model.
 - [`classify_rows`](step-classify_rows.md): Classify every row of a file with a model and write the rows with a label and a reason.
 - [`classify_slice`](step-classify_slice.md): Classify the rows of one part of a large file (a pass of an outline over batches).

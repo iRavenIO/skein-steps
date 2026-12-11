@@ -110,7 +110,7 @@ An outline over a list file needs **no** step to prepare it: `PER [row] IN {inpu
 | data | `hash_chunk` | `WHEN {piece:chunk} is hashed` | `files: read_range` | `sha256: str` |
 | data | `combine_hashes` | `THEN the hashes {hashes:list} are combined` | none | `sha256: str` |
 | ai | `classify_slice` | `WHEN each row of the part {part:slice} is classified by {column} as one of {labels:list}` | `files: slice, writer`; `model: structured` | `output: File`, `rows: int`, `counts: dict` |
-| ai | `ask_file` | `WHEN the model is asked about {document:file}` + doc string | `files: read, write`; `model: complete` | `answer: File`, `characters: int` |
+| ai | `ask_file` | `WHEN the model is shown {document:file}` + doc string | `files: read, write`; `model: complete` | `answer: File`, `characters: int` |
 
 - `index_files` writes the sorted paths, one per line, to `ctx.workdir/files.txt`, indexes it, and returns its `Rows`: a list of 100 000 files never enters the context. An outline over it gets one path per pass as `{file}`.
 - `join_files` streams every part in order into one file in `ctx.workdir`: jsonl and text line by line; csv and tsv with the header of the first part written once (a part with another header fails with `Result.fail`). Parts of mixed formats fail. A `None` part (a failed pass of an outline) is skipped and counted in a `warning` record.
