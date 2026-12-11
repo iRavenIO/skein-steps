@@ -1,0 +1,206 @@
+# Scripted answers of the fake model, in the order of the calls: the 24 tickets of
+# data/tickets.csv (tickets 5 and 17 are wrong on purpose), then the judge.
+answers:
+  structured:
+    $sequence:
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket."}'
+      data:
+        label: bug
+        reason: It reads like a bug ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "billing", "reason": "It reads like a billing ticket."}'
+      data:
+        label: billing
+        reason: It reads like a billing ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "question", "reason": "It reads like a question ticket."}'
+      data:
+        label: question
+        reason: It reads like a question ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket."}'
+      data:
+        label: bug
+        reason: It reads like a bug ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "question", "reason": "It reads like a question ticket."}'
+      data:
+        label: question
+        reason: It reads like a question ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "question", "reason": "It reads like a question ticket."}'
+      data:
+        label: question
+        reason: It reads like a question ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket."}'
+      data:
+        label: bug
+        reason: It reads like a bug ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "billing", "reason": "It reads like a billing ticket."}'
+      data:
+        label: billing
+        reason: It reads like a billing ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "question", "reason": "It reads like a question ticket."}'
+      data:
+        label: question
+        reason: It reads like a question ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket."}'
+      data:
+        label: bug
+        reason: It reads like a bug ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "billing", "reason": "It reads like a billing ticket."}'
+      data:
+        label: billing
+        reason: It reads like a billing ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "question", "reason": "It reads like a question ticket."}'
+      data:
+        label: question
+        reason: It reads like a question ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket."}'
+      data:
+        label: bug
+        reason: It reads like a bug ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "billing", "reason": "It reads like a billing ticket."}'
+      data:
+        label: billing
+        reason: It reads like a billing ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "question", "reason": "It reads like a question ticket."}'
+      data:
+        label: question
+        reason: It reads like a question ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket."}'
+      data:
+        label: bug
+        reason: It reads like a bug ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "question", "reason": "It reads like a question ticket."}'
+      data:
+        label: question
+        reason: It reads like a question ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "question", "reason": "It reads like a question ticket."}'
+      data:
+        label: question
+        reason: It reads like a question ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket."}'
+      data:
+        label: bug
+        reason: It reads like a bug ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "billing", "reason": "It reads like a billing ticket."}'
+      data:
+        label: billing
+        reason: It reads like a billing ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "question", "reason": "It reads like a question ticket."}'
+      data:
+        label: question
+        reason: It reads like a question ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket."}'
+      data:
+        label: bug
+        reason: It reads like a bug ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "billing", "reason": "It reads like a billing ticket."}'
+      data:
+        label: billing
+        reason: It reads like a billing ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"label": "question", "reason": "It reads like a question ticket."}'
+      data:
+        label: question
+        reason: It reads like a question ticket.
+      model: fake
+      input_tokens: 40
+      output_tokens: 12
+      stop_reason: stop
+    - text: '{"passed": true, "score": 0.9, "reason": "No label has more than two thirds."}'
+      data:
+        passed: true
+        score: 0.9
+        reason: No label has more than two thirds.
+      model: fake
+      input_tokens: 60
+      output_tokens: 15
+      stop_reason: stop
