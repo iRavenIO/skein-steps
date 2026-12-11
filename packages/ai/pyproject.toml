@@ -11,6 +11,7 @@ dependencies = ["skein>=0.2.1,<1", "skein-drivers-files>=0.1,<1", "skein-drivers
 extract = "skein_steps_ai.extract"
 classify = "skein_steps_ai.classify"
 ask = "skein_steps_ai.ask"
+judge = "skein_steps_ai.judge"
 
 [build-system]
 requires = ["hatchling"]

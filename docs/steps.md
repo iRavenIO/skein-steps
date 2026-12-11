@@ -69,7 +69,7 @@ To change a prompt, subclass the step in the project and keep the pattern ([core
 ### Behaviour
 
 - `classify`: a label not in `labels` (the provider ignored the enum) fails with `Result.fail("the model answered <x>, not one of <labels>")`. The labels are a parameter, so this check stays in the step; a rule cannot name them.
-- `judge`: the rubric is the line's doc string (the `text` parameter); a line without one is a plan problem of the core (a missing parameter). Code `2` when `passed` is false, so a feature can loop:
+- `judge`: the rubric is the line's doc string (the `text` parameter); a line without one fails with `Result.fail("the line needs a rubric: …")` before the model is asked (the core does not check at plan time that a step that wants the doc string has one). Code `2` when `passed` is false, so a feature can loop:
   ```gherkin
       THEN {fix.patch} is judged with the rubric
         """
