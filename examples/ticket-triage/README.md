@@ -9,6 +9,7 @@ A Skein project that reads support tickets from a CSV, asks a model to label eac
 | `features/triage.feature` | all rows in one step: count, classify, compare, judge |
 | `features/triage-each.feature` | one ticket per pass, for projects where each ticket takes several steps |
 | `features/triage-small.feature` | the first six tickets, for a cheap run on a real model |
+| `features/answer.feature`, `docs/`, `steps/answer.py` | grounded answers: tickets answered from six help pages |
 | `config/drivers/model.yaml` | the settings of the real model (commented out) |
 
 ## Run it on fakes (no key, about a minute)
@@ -40,6 +41,17 @@ Start with `triage-small.feature`: six tickets, seven calls. `skein run … --dr
 - The files a run writes are in `.runs/<run-id>/steps/`; `skein runs` lists the runs and their ids.
 - The run log is `logs/triage/<run-id>.jsonl`: one line per event, with the records of the drivers (at `debug`: `SKEIN_SERVICES__LOG__LEVEL=debug`).
 - A run that stopped can be continued: `skein resume <run-id>`.
+
+## Grounded answers
+
+`features/answer.feature` answers tickets from the help pages in `docs/`. It indexes the pages once (`GIVEN the documents`), and for each ticket finds the three best passages (`retrieve`), has a model write the answer from them with the step of this project (`steps/answer.py`: what a good answer is belongs here, not in a package), and judges it. `SAMPLE 6` keeps a trial run short and cheap: the same six tickets every time.
+
+```console
+skein run features/answer.feature --input tickets=data/tickets.csv \
+  --driver model=fake:fixtures/model-answer.yaml
+```
+
+The fake model needs its own script for this feature (`fixtures/model-answer.yaml`: an answer and a judgement per ticket). With a real model, use the `--driver model=skein_drivers_model.openai:OpenAIModel` of the section above instead. A second run is answered by the result cache: nothing is searched or asked again.
 
 ## A large file
 

@@ -36,7 +36,7 @@ Tick a task only when it is done ([README.md](README.md#working-rules)).
 
 - [x] T6.1 · `index_documents`
 - [x] T6.2 · `retrieve`
-- [ ] T6.3 · A grounded answer in the example
+- [x] T6.3 · A grounded answer in the example
 
 ## Stage 7 · Finish
 
