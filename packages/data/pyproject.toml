@@ -8,6 +8,7 @@ requires-python = ">=3.11"
 dependencies = ["skein>=0.2.1,<1", "skein-drivers-files>=0.1,<1"]
 
 [project.entry-points."skein.steps"]
+evaluate = "skein_steps_data.evaluate"
 write_rows = "skein_steps_data.write_rows"
 list_files = "skein_steps_data.list_files"
 count_rows = "skein_steps_data.count_rows"
