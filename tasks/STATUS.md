@@ -17,7 +17,7 @@ Tick a task only when it is done ([README.md](README.md#working-rules)).
 
 - [x] T3.1 · Ask, classify, extract
 - [x] T3.2 · Judge
-- [ ] T3.3 · Classify rows
+- [x] T3.3 · Classify rows
 
 ## Stage 4 · The ticket-triage example
 

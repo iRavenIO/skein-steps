@@ -11,6 +11,7 @@ None.
 
 - [`ask`](step-ask.md): Ask a model a question and give its answer as text (up to 64 KiB).
 - [`classify`](step-classify.md): Classify a text as one of a list of labels with a model.
+- [`classify_rows`](step-classify_rows.md): Classify every row of a file with a model and write the rows with a label and a reason.
 - [`count_rows`](step-count_rows.md): Count the items of a list file by streaming it: memory does not grow with the file.
 - [`evaluate`](step-evaluate.md): Compare an output file with a labelled file. Rows are matched by `key`; every other
 - [`extract`](step-extract.md): Extract named values from a text with a model.
