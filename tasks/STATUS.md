@@ -10,7 +10,7 @@ Tick a task only when it is done ([README.md](README.md#working-rules)).
 ## Stage 2 · The data steps
 
 - [x] T2.1 · Read, count, list
-- [ ] T2.2 · Write
+- [x] T2.2 · Write
 - [ ] T2.3 · Evaluate
 
 ## Stage 3 · The AI steps

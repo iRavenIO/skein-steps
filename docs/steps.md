@@ -34,7 +34,7 @@ So a package stays small, and a feature stays a readable plan: generic lines fro
 | `read_document` | `GIVEN the document {data:file}` | `files: read` | `document: dict` |
 | `count_rows` | `WHEN the rows of {data:file} are counted` | `files: rows` | `count: int` |
 | `list_files` | `GIVEN the files matching {pattern}` | `files: list` | `paths: list` |
-| `write_rows` | `THEN {rows:json} are written to {name}` | `files: write` | `file: File`, `count: int` |
+| `write_rows` | `THEN {rows:json} are written to {name}` | `files: rows, write, writer` | `file: File`, `count: int` |
 
 - `read_rows` gives every item of the file. It is for small files: outputs are limited to `max_output_bytes` (1 MiB by default); a larger file fails the line with the core's oversize error. For large files, run an outline over the file (`PER [row] IN {…}`) or use a step that streams, such as `classify_rows`.
 - `read_document` fails with `Result.fail` when the file is not a mapping (use `read_rows` for lists).

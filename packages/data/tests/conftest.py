@@ -26,6 +26,16 @@ class Project:
         path.write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
         return path
 
+    def add_step(self, code: str) -> None:
+        """A step of the project itself, in `steps/`, beside the package's."""
+        self.write("steps/local.py", code)
+        config = self.root / "skein.toml"
+        config.write_text(
+            config.read_text().replace(
+                'steps = ["skein-steps-data"]', 'steps = ["steps/", "skein-steps-data"]'
+            )
+        )
+
     def run(self, body: str, drivers: dict[str, Any] | None = None, **options: Any) -> Run:
         path = self.root / "features" / "test.feature"
         path.write_text("FEATURE: Test\n\n" + body)
