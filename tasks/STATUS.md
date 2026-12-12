@@ -53,5 +53,5 @@ Tick a task only when it is done ([README.md](README.md#working-rules)).
 
 ## Stage 9 · Text to speech, version 0.2.0
 
-- [ ] T9.1 · `speak`
+- [x] T9.1 · `speak`
 - [ ] T9.2 · Version 0.2.0

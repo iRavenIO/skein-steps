@@ -433,6 +433,27 @@ Find the passages of the indexed documents that best match a text. They are writ
 - Safe: yes
 - Id: `skein_steps_ai.retrieve:retrieve`
 
+### speak
+
+    WHEN {answer.text} is spoken into answer.mp3
+
+Say a text with the `speech` driver and write the audio to a file of the work
+
+| Parameter | Type | Description |
+|---|---|---|
+| text | str | The text to say. |
+| name | str | The audio file name with its extension (mp3, wav, ...). A name, not a path. |
+
+| Output | Type | Rules |
+|---|---|---|
+| audio | File |  |
+| bytes | int | int\|min:0 |
+
+- Codes: 0 ok, 1 failed
+- Drivers: speech (speak)
+- Safe: yes
+- Id: `skein_steps_ai.speak:Speak`
+
 ### transcribe
 
     WHEN the audio data/call.mp3 is transcribed
