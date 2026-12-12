@@ -5,9 +5,9 @@ Two packages of steps. Every step is one file, written with a keyword decorator 
 | Package | Import | Drivers it needs | Steps |
 |---|---|---|---|
 | `skein-steps-data` | `skein_steps_data` | `files` | read, count, list, write, join, hash, evaluate |
-| `skein-steps-ai` | `skein_steps_ai` | `model`, `search`, and `files` for the row steps | ask, classify, extract, judge, classify rows, index documents, retrieve |
+| `skein-steps-ai` | `skein_steps_ai` | `model`, `search`, `speech`, and `files` for the row steps | ask, classify, extract, judge, classify rows, index documents, retrieve, describe, label and read an image, transcribe |
 
-A project uses them with `[use] steps = ["skein-steps-data", "skein-steps-ai"]` and binds `files`, `model` and `search` in `skein.toml`. Steps name the bindings `files`, `model` and `search`; a project with other names uses `WITH files = …` on a line.
+A project uses them with `[use] steps = ["skein-steps-data", "skein-steps-ai"]` and binds `files`, `model`, `search` and `speech` in `skein.toml` (only the ones its steps use). Steps name the bindings `files`, `model`, `search` and `speech`; a project with other names uses `WITH files = …` on a line.
 
 ## What belongs in a package
 
@@ -121,6 +121,25 @@ An outline over a list file needs **no** step to prepare it: `PER [row] IN {inpu
 - `index_rows` of the 0.2.0 plan is gone: the core indexes list files itself.
 
 Dry outputs: `classify_slice`: `output: File("part.jsonl")`, `rows: 0`, `counts: {}`; `ask_file`: `answer: File("answer.md")`, `characters: 0`; `index_files`: a `Rows` with no rows, `count: 0`; `write_rows`, `join_files`, `evaluate`, `index_documents` and `retrieve`: their files, `0` and empty values.
+
+## Images and audio
+
+Steps for images and recordings ([skein-drivers docs/model.md · Images](https://github.com/iRavenIO/skein-drivers/blob/main/docs/model.md#images), [docs/speech.md](https://github.com/iRavenIO/skein-drivers/blob/main/docs/speech.md)). Version 0.2.0 of `skein-steps-ai`.
+
+| Name | Line | Capabilities | Outputs |
+|---|---|---|---|
+| `describe_image` | `WHEN the image {image:file} is described` + optional doc string | `model: complete` | `description`: `required\|text` |
+| `label_image` | `WHEN the image {image:file} is labelled as one of {labels:list}` | `model: structured` | `label`: `required\|text`, `reason: str` |
+| `read_image` | `WHEN {fields:list} are read from the image {image:file}` | `model: structured` | `data: dict` |
+| `transcribe` | `WHEN the audio {audio:file} is transcribed` + optional doc string | `speech: transcribe`; `files: write` | `transcript: File`, `text`: `text\|max:65536`, `characters`: `int\|min:0`, `language: str`, `duration_s`: `number\|min:0` |
+
+- The image and the audio are `file` parameters: the planner checks they exist and lists them in `job.inputs`; the driver reads them inside the job. A step passes the path, never the bytes.
+- `describe_image`: the doc string, when there is one, says what to describe ("the damage to the car"); without one the model describes the whole image. An answer over 64 KiB fails as `ask` does.
+- `label_image` and `read_image` work like `classify` and `extract`, with the image in place of the text: the same schemas, the same checks of labels and fields, and a label outside `labels` fails with `Result.fail`.
+- `transcribe` writes the whole text to `ctx.workdir/transcript.txt` (`transcript`). `text` is the same text when it is at most 64 KiB; a longer one gives `text: ""` and a `warning` record that names the file, so it never passes on half a transcript. The doc string, when there is one, is context for the provider (names, terms); a provider without the `prompt` feature fails the line with its `DriverError`.
+- A provider that lacks a feature (a transcription prompt on MiniMax, for example) fails the line with the driver's `DriverError(retryable=False)`, which names the provider and the feature. The steps do not check features themselves: the driver is the one place that knows. Anthropic has no `speech` implementation, so a project that uses `transcribe` binds `speech` to OpenAI or MiniMax.
+- All four: `cache=True`; a dry run skips them. Dry outputs: `describe_image`: `description: "(dry run)"`; `label_image`: `label: "(dry run)"`, `reason: ""`; `read_image`: `data: {}`; `transcribe`: `transcript: File("transcript.txt")`, `text: ""`, `characters: 0`, `language: ""`, `duration_s: 0.0`.
+- System prompts (`SYSTEM`) follow the rules of [Prompts](#prompts): text from data stays inside tags.
 
 ## Search and evaluation
 

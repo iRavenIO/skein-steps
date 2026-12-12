@@ -42,3 +42,16 @@ Tick a task only when it is done ([README.md](README.md#working-rules)).
 
 - [x] T7.1 · Docs in sync
 - [x] T7.2 · Version 0.1.0
+
+## Stage 8 · Images and audio
+
+- [ ] T8.1 · `describe_image`
+- [ ] T8.2 · `label_image`
+- [ ] T8.3 · `read_image`
+- [ ] T8.4 · `transcribe`
+- [ ] T8.5 · Docs, catalog, a live test
+
+## Stage 9 · Text to speech, version 0.2.0
+
+- [ ] T9.1 · `speak`
+- [ ] T9.2 · Version 0.2.0

@@ -17,6 +17,8 @@ Feature files use the core's language of 0.2.1 ([core docs/20](https://github.co
 | 5 | [05-large.md](05-large.md) | the large-source steps and the large example |
 | 6 | [06-search.md](06-search.md) | indexing documents and retrieving passages, and a grounded answer in the example |
 | 7 | [07-finish.md](07-finish.md) | docs in sync, versions 0.1.0 |
+| 8 | [08-media.md](08-media.md) | describe, label and read an image; transcribe audio |
+| 9 | [09-speak.md](09-speak.md) | text to speech, `skein-steps-ai` 0.2.0 |
 
 Progress is tracked in [STATUS.md](STATUS.md).
 
