@@ -32,16 +32,20 @@ Steps/
 
 Entry points: each package registers its step modules in the group `skein.steps` ([core docs/13](https://github.com/iRavenIO/Skein/blob/main/docs/13-project-structure.md#entry-points-in-pyprojecttoml)).
 
-## Dependencies during development
+## Dependencies
+
+The core and the drivers come from their public repositories on GitHub; `uv.lock` pins each commit:
 
 ```toml
 # pyproject.toml (workspace root)
 [tool.uv.sources]
-skein = { path = "../Core", editable = true }
-skein-drivers-files = { path = "../Drivers/packages/files", editable = true }
-skein-drivers-model = { path = "../Drivers/packages/model", editable = true }
-skein-drivers-search = { path = "../Drivers/packages/search", editable = true }
+skein = { git = "https://github.com/iRavenIO/Skein", branch = "main" }
+skein-drivers-files = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/files", branch = "main" }
+skein-drivers-model = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/model", branch = "main" }
+skein-drivers-search = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/search", branch = "main" }
 ```
+
+No source may be a path outside this repository: uv reads these sources when a project installs a package straight from GitHub (`uv add "skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps#subdirectory=packages/ai"`), and in that clone `../Core` and `../Drivers` do not exist (`tests/test_install_sources.py`). To build against what is on their `main`: `uv lock --upgrade-package skein --upgrade-package skein-drivers-model` (and the others). To try an unmerged change of `../Core` or `../Drivers` for a moment: `uv pip install -e ../Core`, then `uv run --no-sync …`; never commit a path source.
 
 The example's tests install the `openai` extra only for the optional live test. CI checks out all three repositories side by side, as in skein-drivers. They are public, so no token is needed.
 
@@ -56,7 +60,7 @@ The example's tests install the `openai` extra only for the optional live test. 
 - Tests use `skein.testing.run_feature` with fakes from the drivers' fixtures or the test's own, and `LocalFiles` with a `tmp_path` root. No network, except tests marked `live`.
 - Every step has a description, parameter descriptions, at least one example line, and `dry_outputs` when it uses `model`. `skein catalog` must show them all.
 - Python 3.11+, `mypy --strict` on `packages/*/src`.
-- Lock against public PyPI only.
+- Lock against public PyPI only, plus the public iRavenIO repositories on GitHub.
 
 ## `make check`
 

@@ -23,10 +23,10 @@ package = false
 members = ["packages/*"]
 
 [tool.uv.sources]
-skein = { path = "../Core", editable = true }
-skein-drivers-files = { path = "../Drivers/packages/files", editable = true }
-skein-drivers-model = { path = "../Drivers/packages/model", editable = true }
-skein-drivers-search = { path = "../Drivers/packages/search", editable = true }
+skein = { git = "https://github.com/iRavenIO/Skein", branch = "main" }
+skein-drivers-files = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/files", branch = "main" }
+skein-drivers-model = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/model", branch = "main" }
+skein-drivers-search = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/search", branch = "main" }
 skein-steps-data = { workspace = true }
 skein-steps-ai = { workspace = true }
 

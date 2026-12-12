@@ -893,46 +893,26 @@ wheels = [
 
 [[package]]
 name = "skein"
-version = "0.2.1"
-source = { editable = "../Core" }
+version = "0.2.2"
+source = { git = "https://github.com/iRavenIO/Skein?branch=main#480992f593d1bc639d74d2b0ccdb7c7621fa4f23" }
 dependencies = [
     { name = "pyyaml" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "pyyaml", specifier = ">=6" }]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "import-linter" },
-    { name = "mypy" },
-    { name = "pytest" },
-    { name = "ruff" },
-    { name = "skein-sample", editable = "../Core/examples/skein_sample" },
-    { name = "types-pyyaml" },
 ]
 
 [[package]]
 name = "skein-drivers-files"
 version = "0.1.0"
-source = { editable = "../Drivers/packages/files" }
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Ffiles&branch=main#c7ddadb40803632f5c716d05bedba8ab1c76ce5d" }
 dependencies = [
     { name = "ijson" },
     { name = "pyyaml" },
     { name = "skein" },
 ]
 
-[package.metadata]
-requires-dist = [
-    { name = "ijson", specifier = ">=3.3" },
-    { name = "pyyaml", specifier = ">=6" },
-    { name = "skein", editable = "../Core" },
-]
-
 [[package]]
 name = "skein-drivers-model"
 version = "0.2.0"
-source = { editable = "../Drivers/packages/model" }
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fmodel&branch=main#c7ddadb40803632f5c716d05bedba8ab1c76ce5d" }
 dependencies = [
     { name = "skein" },
 ]
@@ -942,26 +922,13 @@ openai = [
     { name = "openai" },
 ]
 
-[package.metadata]
-requires-dist = [
-    { name = "anthropic", marker = "extra == 'anthropic'", specifier = ">=0.40" },
-    { name = "httpx2", marker = "extra == 'minimax'", specifier = ">=2.18" },
-    { name = "openai", marker = "extra == 'minimax'", specifier = ">=1.40" },
-    { name = "openai", marker = "extra == 'openai'", specifier = ">=1.40" },
-    { name = "skein", editable = "../Core" },
-]
-provides-extras = ["openai", "anthropic", "minimax"]
-
 [[package]]
 name = "skein-drivers-search"
 version = "0.1.0"
-source = { editable = "../Drivers/packages/search" }
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fsearch&branch=main#c7ddadb40803632f5c716d05bedba8ab1c76ce5d" }
 dependencies = [
     { name = "skein" },
 ]
-
-[package.metadata]
-requires-dist = [{ name = "skein", editable = "../Core" }]
 
 [[package]]
 name = "skein-steps-ai"
@@ -976,10 +943,10 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "skein", editable = "../Core" },
-    { name = "skein-drivers-files", editable = "../Drivers/packages/files" },
-    { name = "skein-drivers-model", editable = "../Drivers/packages/model" },
-    { name = "skein-drivers-search", editable = "../Drivers/packages/search" },
+    { name = "skein", git = "https://github.com/iRavenIO/Skein?branch=main" },
+    { name = "skein-drivers-files", git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Ffiles&branch=main" },
+    { name = "skein-drivers-model", git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fmodel&branch=main" },
+    { name = "skein-drivers-search", git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fsearch&branch=main" },
 ]
 
 [[package]]
@@ -993,8 +960,8 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "skein", editable = "../Core" },
-    { name = "skein-drivers-files", editable = "../Drivers/packages/files" },
+    { name = "skein", git = "https://github.com/iRavenIO/Skein?branch=main" },
+    { name = "skein-drivers-files", git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Ffiles&branch=main" },
 ]
 
 [[package]]
@@ -1020,7 +987,7 @@ dev = [
     { name = "mypy" },
     { name = "pytest", specifier = ">=8" },
     { name = "ruff" },
-    { name = "skein-drivers-model", extras = ["openai"], editable = "../Drivers/packages/model" },
+    { name = "skein-drivers-model", extras = ["openai"], git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fmodel&branch=main" },
     { name = "skein-steps-ai", editable = "packages/ai" },
     { name = "skein-steps-data", editable = "packages/data" },
     { name = "types-pyyaml" },
