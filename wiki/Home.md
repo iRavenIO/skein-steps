@@ -16,6 +16,7 @@ None.
 - [`classify_slice`](step-classify_slice.md): Classify the rows of one part of a large file (a pass of an outline over batches).
 - [`combine_hashes`](step-combine_hashes.md): Give the SHA-256 of the chunk hashes joined in order. It is a hash of the list of chunk
 - [`count_rows`](step-count_rows.md): Count the items of a list file by streaming it: memory does not grow with the file.
+- [`describe_image`](step-describe_image.md): Describe an image with a model. The doc string, when there is one, says what to
 - [`evaluate`](step-evaluate.md): Compare an output file with a labelled file. Rows are matched by `key`; every other
 - [`extract`](step-extract.md): Extract named values from a text with a model.
 - [`hash_chunk`](step-hash_chunk.md): Give the SHA-256 (hex) of the bytes of a chunk, read in blocks.

@@ -45,7 +45,7 @@ Tick a task only when it is done ([README.md](README.md#working-rules)).
 
 ## Stage 8 · Images and audio
 
-- [ ] T8.1 · `describe_image`
+- [x] T8.1 · `describe_image`
 - [ ] T8.2 · `label_image`
 - [ ] T8.3 · `read_image`
 - [ ] T8.4 · `transcribe`

@@ -147,6 +147,25 @@ Count the items of a list file by streaming it: memory does not grow with the fi
 - Safe: yes
 - Id: `skein_steps_data.count_rows:count_rows`
 
+### describe_image
+
+    WHEN the image data/photo.jpg is described
+
+Describe an image with a model. The doc string, when there is one, says what to
+
+| Parameter | Type | Description |
+|---|---|---|
+| image | file | The image: JPEG, PNG, GIF or WebP. An optional doc string says what to describe. |
+
+| Output | Type | Rules |
+|---|---|---|
+| description | str | required\|text |
+
+- Codes: 0 ok, 1 failed
+- Drivers: model (complete)
+- Safe: yes
+- Id: `skein_steps_ai.describe_image:DescribeImage`
+
 ### evaluate
 
     THEN {triage.output} is compared with data/labels.csv by id
