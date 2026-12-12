@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-This repository holds the first step packages of [Skein](https://github.com/iRavenIO/Skein): `data` and `ai`, and the `ticket-triage` example. It is built: version 0.1.0 of `skein-steps-data` and `skein-steps-ai`, and the example (see [CHANGELOG.md](CHANGELOG.md) and `tasks/STATUS.md`). The 0.2.1 work, with large sources and search, is complete in the core, the drivers and the steps. What comes next (a driver for S3, passes that run at the same time) is not planned yet: stop and ask before starting it.
+This repository holds the first step packages of [Skein](https://github.com/iRavenIO/Skein): `data` and `ai`, and the `ticket-triage` example. It is built: version 0.1.0 of `skein-steps-data`, version 0.2.0 of `skein-steps-ai` (with steps for images and audio), and the example (see [CHANGELOG.md](CHANGELOG.md) and `tasks/STATUS.md`). The 0.2.1 work, with large sources and search, and the images and audio work are complete in the core, the drivers and the steps. What comes next is not planned: stop and ask before starting it.
 
 ## Where this fits
 

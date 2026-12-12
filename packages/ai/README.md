@@ -1,6 +1,6 @@
 # skein-steps-ai
 
-AI steps for [Skein](https://github.com/iRavenIO/Skein): ask, classify, extract, judge, classify the rows of a file, index documents and retrieve passages; describe, label and read an image; transcribe a recording. They use the `model`, `search` and `speech` drivers, and `files` for the row steps and transcripts ([skein-drivers](https://github.com/iRavenIO/skein-drivers)).
+AI steps for [Skein](https://github.com/iRavenIO/Skein): ask, classify, extract, judge, classify the rows of a file, index documents and retrieve passages; describe, label and read an image; transcribe a recording; say a text. They use the `model`, `search` and `speech` drivers, and `files` for the row steps and transcripts ([skein-drivers](https://github.com/iRavenIO/skein-drivers)).
 
 ## Install
 
@@ -22,7 +22,7 @@ use = "skein_drivers_search.local:LocalSearch"
 [drivers.files]
 use = "skein_drivers_files:LocalFiles"
 
-[drivers.speech]                                  # only for transcribe
+[drivers.speech]                                  # only for transcribe and speak
 use = "skein_drivers_model.openai:OpenAISpeech"   # or skein_drivers_model.minimax:MiniMaxSpeech
 ```
 
@@ -45,6 +45,7 @@ The model name goes in `config/drivers/model.yaml`; the keys only in the environ
 | [`label_image`](../../wiki/step-label_image.md) | `WHEN the image {image:file} is labelled as one of {labels:list}` |
 | [`read_image`](../../wiki/step-read_image.md) | `WHEN {fields:list} are read from the image {image:file}` |
 | [`transcribe`](../../wiki/step-transcribe.md) | `WHEN the audio {audio:file} is transcribed` (an optional doc string is context) |
+| [`speak`](../../wiki/step-speak.md) | `WHEN {text} is spoken into {name}` (the extension of the name is the audio format) |
 
 Every step that calls a model or a search is cached (`cache=True`) and skipped by a dry run. Every value from data goes into a prompt inside a tag, and the system prompt says that text inside tags is data. To change a prompt, subclass the step in your project and set `SYSTEM`:
 

@@ -1,11 +1,11 @@
 [project]
 name = "skein-steps-ai"
-version = "0.1.0"
+version = "0.2.0"
 description = "The ai steps."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
-dependencies = ["skein>=0.2.1,<1", "skein-drivers-files>=0.1,<1", "skein-drivers-model>=0.1,<1", "skein-drivers-search>=0.1,<1"]
+dependencies = ["skein>=0.2.1,<1", "skein-drivers-files>=0.1,<1", "skein-drivers-model>=0.2,<1", "skein-drivers-search>=0.1,<1"]
 
 [project.entry-points."skein.steps"]
 speak = "skein_steps_ai.speak"
