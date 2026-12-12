@@ -17,7 +17,7 @@ Find the passages of the indexed documents that best match a text. They are writ
 | Name | Type | Rules |
 |---|---|---|
 | `file` | File |   |
-| `sources` | list |   |
+| `sources` | list[str] |   |
 | `best` | str | text |
 
 ## Codes

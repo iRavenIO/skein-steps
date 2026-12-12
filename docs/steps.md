@@ -22,7 +22,7 @@ So a package stays small, and a feature stays a readable plan: generic lines fro
 - **Safe.** Every capability a step declares is read-only or idempotent ([skein-drivers docs](https://github.com/iRavenIO/skein-drivers)), so every step is safe: retried and re-run on resume.
 - **Rules.** Parameters and outputs with a fixed shape declare validation rules ([core docs/20 · Validation rules](https://github.com/iRavenIO/Skein/blob/main/docs/20-language-0.2.1.md#validation-rules)), so the core checks them and the step code does not.
 - **Cache.** Every step that calls `model` or `search` declares `cache=True` ([core docs/20 · The result cache](https://github.com/iRavenIO/Skein/blob/main/docs/20-language-0.2.1.md#the-result-cache)): running a feature again after changing one line does not ask the model again for the lines before it.
-- **Dry run.** Steps that use `model` are skipped by a dry run and declare `dry_outputs`.
+- **Dry run.** A dry run skips every step whose capabilities are not all read-only (every `model` call, and every step that writes a file). Such a step declares `dry_outputs` for every output; a `File` or a `Rows` there is the file or the rows the step would have made, and a dry run commits a reference to it without creating it (core pull request #10).
 - **Files.** Every data file is a `file` parameter, so the planner checks it and lists it in `job.inputs`. No step writes into the project: outputs go to `ctx.workdir` and come back as `File` ([core docs/19, rule 9](https://github.com/iRavenIO/Skein/blob/main/docs/19-large-sources.md#the-rules)).
 - **No problem-specific behaviour.** No step reads a column, a label or a policy it was not given as a parameter.
 
@@ -95,7 +95,7 @@ To change a prompt, subclass the step in the project and keep the pattern ([core
 | `classify` | `label: ""`, `reason: ""` |
 | `extract` | `data: {}` |
 | `judge` | `passed: true`, `score: 1.0`, `reason: ""` |
-| `classify_rows` | `output`: an empty file written by the dry-run outputs rule of the core (if the core does not allow a `File` in `dry_outputs`, record the decision), `rows: 0`, `counts: {}` |
+| `classify_rows` | `output: File("classified.jsonl")`, `rows: 0`, `counts: {}` |
 
 ## Large sources
 
@@ -120,7 +120,7 @@ An outline over a list file needs **no** step to prepare it: `PER [row] IN {inpu
 - `ask` fails with `Result.fail("the answer is N characters; use ask_file for long answers")` when its answer is over 64 KiB, instead of returning it.
 - `index_rows` of the 0.2.0 plan is gone: the core indexes list files itself.
 
-Dry outputs: `classify_slice` as `classify_rows`; `ask_file`: `answer` as for `classify_rows.output`, `characters: 0`.
+Dry outputs: `classify_slice`: `output: File("part.jsonl")`, `rows: 0`, `counts: {}`; `ask_file`: `answer: File("answer.md")`, `characters: 0`; `index_files`: a `Rows` with no rows, `count: 0`; `write_rows`, `join_files`, `evaluate`, `index_documents` and `retrieve`: their files, `0` and empty values.
 
 ## Search and evaluation
 
@@ -130,8 +130,8 @@ Dry outputs: `classify_slice` as `classify_rows`; `ask_file`: `answer` as for `c
 | ai | `retrieve` | `GIVEN the {k:int} passages about {text} from {index:file}` | `search: query`; `files: write` | `file: File`, `sources: list[str]`, `best`: `text` |
 | data | `evaluate` | `THEN {output:file} is compared with {expected:file} by {key}` | `files: rows, writer` | `accuracy: dict`, `rows: int`, `missing: int`, `report: File` |
 
-- `index_documents` builds the index into `ctx.workdir` (`search.build`) and returns the file `search/terms.json` of it as `index`. `cache=True`: the same documents are indexed once, however many runs.
-- `retrieve` queries the folder of `index` (`search.query`), writes the passages to `ctx.workdir/passages.md`, each as `<passage source="…">…</passage>`, and returns that file, the sources in order, and the best passage's source as `best` (`""` when nothing matched). `k` has the rule `required|int|min:1|max:50`. `cache=True`.
+- `index_documents` builds the index into `ctx.workdir` (`search.build`) and returns the file `search/terms.json` of it as `index` and the other file of the index, `search/passages.jsonl`, as `passages`: the result cache keeps files, not folders, so both must be outputs for a cache hit to bring back a whole index. `cache=True`: the same documents are indexed once, however many runs.
+- `retrieve` queries the folder of `index` (the parent of the file) (`search.query`), writes the passages to `ctx.workdir/passages.md`, each as `<passage source="…">…</passage>`, and returns that file, the sources in order, and the best passage's source as `best` (`""` when nothing matched). `k` has the rule `required|int|min:1|max:50`. `cache=True`.
 - `evaluate` compares an output file with a labelled file, both read with `files.rows` (CSV, TSV, JSONL):
   - rows are matched by the column `key`; every other column both files have is compared, after trimming and in lower case;
   - `accuracy` is column → the fraction of matched rows where the values are equal, rounded to 4 places; `rows` is the number of matched rows; `missing` the number of keys of `expected` that `output` lacks;
@@ -145,21 +145,28 @@ A project that shows the whole path: a CSV of support tickets in, one JSONL of c
 ```text
 examples/ticket-triage/
 ├── README.md                 # run it on fakes; run it on OpenAI
-├── skein.toml                # [use] both packages; files -> LocalFiles; model -> fake by default
-├── config/drivers/model.yaml # model: <name>, used with the real binding
+├── skein.toml                # [use] both packages and steps/; files and search on their local drivers; model -> fake
+├── config/drivers/model.yaml # model: <name>, commented out: used after the binding is switched
 ├── data/tickets.csv          # 24 invented tickets: id, text
 ├── data/labels.csv           # the right label of each ticket: id, label
-├── fixtures/model.yaml       # scripted answers for the fake
+├── data/tickets-small.csv    # the first six tickets, and labels-small.csv, for the live test
+├── docs/                     # six invented help pages
+├── fixtures/model.yaml       # scripted answers for the fake: the triage features
+├── fixtures/model-answer.yaml  # scripted answers for features/answer.feature
+├── steps/answer.py           # the project's own step: an answer written from passages
 ├── features/triage.feature
 ├── features/triage-each.feature
+├── features/triage-small.feature
 ├── features/triage-large.feature
-└── tests/test_triage.py
+├── features/answer.feature
+└── tests/                    # test_triage.py, test_triage_large.py, test_answer.py, test_live.py
 ```
 
 ```gherkin
 FEATURE: Triage support tickets
 
   WHEN the rows of data/tickets.csv are counted
+    AS [count]
   AND each row of data/tickets.csv is classified by text as one of bug, billing, question into triaged.jsonl
     AS [triage]
   THEN {triage.output} is compared with data/labels.csv by id
@@ -168,6 +175,7 @@ FEATURE: Triage support tickets
     """
     Pass if no single label has more than two thirds of the tickets.
     """
+    AS [verdict]
 ```
 
 The same work, one ticket per pass, the shape a project uses when each ticket takes several steps of its own:
@@ -178,6 +186,7 @@ FEATURE: Triage support tickets, one at a time
   RUN [Triage ticket]
     AS [triage]
   THEN {triage.results} are written to triaged.jsonl
+    AS [written]
 
   SCENARIO OUTLINE: Triage ticket
     WHEN {ticket.text} is classified as one of bug, billing, question
@@ -203,6 +212,7 @@ FEATURE: Triage a large ticket file
   RUN [Triage part]
     AS [triage]
   THEN the files {triage.results} are joined into triaged.jsonl
+    AS [joined]
 
   SCENARIO OUTLINE: Triage part
     WHEN each row of the part {part} is classified by text as one of bug, billing, question
@@ -213,4 +223,8 @@ FEATURE: Triage a large ticket file
       IN BATCHES OF 500
 ```
 
-Its test generates a 20 000-row CSV in `tmp_path`.
+Its test generates a 20 000-row CSV in the copy of the example (the file must be inside the project), runs the 40 passes, and checks that a crash after pass 17 and a resume give the same output without asking the model about the rows of passes 1 to 17 (with the result cache off: the cache would answer them too).
+
+### Grounded answers
+
+`examples/ticket-triage/features/answer.feature` indexes six help pages (`index_documents`), finds the three best passages for each of six sampled tickets (`retrieve`), has the project's own step `steps/answer.py` write an answer from them, and judges it. The fake model needs its own script for it (`fixtures/model-answer.yaml`), given with `--driver model=fake:fixtures/model-answer.yaml`.

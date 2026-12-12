@@ -17,7 +17,7 @@ from skein import File, Result, given
     examples=["GIVEN the 3 passages about {ticket.text} from {docs.index}"],
     drivers={"search": ["query"], "files": ["write"]},
     rules={"k": "required|int|min:1|max:50"},
-    outputs={"file": File, "sources": "list", "best": "text"},
+    outputs={"file": File, "sources": list[str], "best": "text"},
     dry_outputs={"file": File("passages.md"), "sources": [], "best": ""},
     cache=True,
 )
