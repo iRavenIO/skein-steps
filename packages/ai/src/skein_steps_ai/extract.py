@@ -6,7 +6,7 @@ from typing import Any
 
 from skein import Result, When
 
-from skein_steps_ai.prompts import DATA_RULE, tag
+from skein_steps_ai.prompts import DATA_RULE, check_fields, fields_schema, tag
 
 SYSTEM = (
     "You extract values from a text. Give one value for each field, exactly as the text says "
@@ -14,13 +14,7 @@ SYSTEM = (
 )
 
 
-def schema(fields: list[str]) -> dict[str, Any]:
-    """An object with one text property per field, all required."""
-    return {
-        "type": "object",
-        "properties": {field: {"type": "string"} for field in fields},
-        "required": list(fields),
-    }
+schema = fields_schema  # the name of 0.1.0; the schema now lives in prompts.py
 
 
 class Extract(When):
@@ -39,11 +33,12 @@ class Extract(When):
     SYSTEM = SYSTEM
 
     def run(self, ctx: Any, fields: list[str], text: str) -> Result:
-        if not fields or any(not f.strip() for f in fields) or len(set(fields)) != len(fields):
-            return Result.fail("the fields must be non-empty, different names")
+        problem = check_fields(fields)
+        if problem:
+            return Result.fail(problem)
         prompt = f"{tag('fields', ', '.join(fields))}\n{tag('text', text)}\nExtract the fields."
         answer = ctx.drivers.model.structured(
-            prompt, schema(fields), system=self.SYSTEM, name="extraction"
+            prompt, fields_schema(fields), system=self.SYSTEM, name="extraction"
         )
         if not isinstance(answer.data, dict):
             return Result.fail("the model did not answer with an object")

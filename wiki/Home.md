@@ -27,6 +27,7 @@ None.
 - [`label_image`](step-label_image.md): Label an image as one of a list of labels with a model.
 - [`list_files`](step-list_files.md): Give the sorted paths of the files that match a glob.
 - [`read_document`](step-read_document.md): Give the mapping in a JSON or YAML file. A file that holds a list is for `read_rows`.
+- [`read_image`](step-read_image.md): Read named values from an image with a model.
 - [`read_rows`](step-read_rows.md): Give every item of a list file. For small files: the outputs are limited to
 - [`retrieve`](step-retrieve.md): Find the passages of the indexed documents that best match a text. They are written to
 - [`write_rows`](step-write_rows.md): Write a list to a file in the work directory; the format follows the extension.

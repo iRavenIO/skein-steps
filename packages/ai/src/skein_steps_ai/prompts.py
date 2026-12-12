@@ -49,3 +49,19 @@ def check_labels(labels: list[str]) -> str | None:
     if len(set(labels)) != len(labels):
         return "the labels must all be different"
     return None
+
+
+def fields_schema(fields: list[str]) -> dict[str, Any]:
+    """An object with one text property per field, all required."""
+    return {
+        "type": "object",
+        "properties": {field: {"type": "string"} for field in fields},
+        "required": list(fields),
+    }
+
+
+def check_fields(fields: list[str]) -> str | None:
+    """A message when the fields cannot be used, else `None`."""
+    if not fields or any(not f.strip() for f in fields) or len(set(fields)) != len(fields):
+        return "the fields must be non-empty, different names"
+    return None

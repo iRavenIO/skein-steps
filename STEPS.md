@@ -371,6 +371,26 @@ Give the mapping in a JSON or YAML file. A file that holds a list is for `read_r
 - Safe: yes
 - Id: `skein_steps_data.read_document:read_document`
 
+### read_image
+
+    WHEN total, date are read from the image data/receipt.jpg
+
+Read named values from an image with a model.
+
+| Parameter | Type | Description |
+|---|---|---|
+| fields | list | The names of the values to read, separated by commas. |
+| image | file | The image: JPEG, PNG, GIF or WebP. |
+
+| Output | Type |
+|---|---|
+| data | dict |
+
+- Codes: 0 ok, 1 failed
+- Drivers: model (structured)
+- Safe: yes
+- Id: `skein_steps_ai.read_image:ReadImage`
+
 ### read_rows
 
     GIVEN the rows read from data/tickets.csv
