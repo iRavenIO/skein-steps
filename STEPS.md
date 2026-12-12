@@ -312,6 +312,27 @@ Judge a value with a rubric (the doc string of the line). Code 2 when it fails.
 - Safe: yes
 - Id: `skein_steps_ai.judge:Judge`
 
+### label_image
+
+    WHEN the image data/photo.jpg is labelled as one of damaged, intact
+
+Label an image as one of a list of labels with a model.
+
+| Parameter | Type | Description |
+|---|---|---|
+| image | file | The image: JPEG, PNG, GIF or WebP. |
+| labels | list | The labels to choose from, separated by commas. |
+
+| Output | Type | Rules |
+|---|---|---|
+| label | str | required\|text |
+| reason | str |  |
+
+- Codes: 0 ok, 1 failed
+- Drivers: model (structured)
+- Safe: yes
+- Id: `skein_steps_ai.label_image:LabelImage`
+
 ### list_files
 
     GIVEN the files matching docs/*.md

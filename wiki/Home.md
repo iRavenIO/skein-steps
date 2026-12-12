@@ -24,6 +24,7 @@ None.
 - [`index_files`](step-index_files.md): List the files that match a glob, write their sorted paths one per line, and give the
 - [`join_files`](step-join_files.md): Stream the parts, in order, into one file in the work directory: jsonl and text line
 - [`judge`](step-judge.md): Judge a value with a rubric (the doc string of the line). Code 2 when it fails.
+- [`label_image`](step-label_image.md): Label an image as one of a list of labels with a model.
 - [`list_files`](step-list_files.md): Give the sorted paths of the files that match a glob.
 - [`read_document`](step-read_document.md): Give the mapping in a JSON or YAML file. A file that holds a list is for `read_rows`.
 - [`read_rows`](step-read_rows.md): Give every item of a list file. For small files: the outputs are limited to
