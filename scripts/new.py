@@ -1,7 +1,7 @@
 """Create a step package or a step from templates/package.
 
-    uv run python scripts/new.py package <package>        # packages/<package>/, one step: echo
-    uv run python scripts/new.py step <package> <step>    # packages/<package>/.../<step>.py and its test
+    uv run python scripts/new.py package <package>        # a package with one step
+    uv run python scripts/new.py step <package> <step>    # a step module and its test
 
 Names are lower case (letters, digits, underscores). A new step is registered in the
 package's `skein.steps` entry points. Then edit the pattern, fields and body, and run
@@ -35,6 +35,16 @@ def new_package(name: str) -> int:
         ),
         ("skein_steps_example", f"skein_steps_{name}"),
         ("skein-steps-example", f"skein-steps-{name.replace('_', '-')}"),
+        # the template's step is named after the package, so two packages never both have `echo`
+        (f"skein_steps_{name}.echo", f"skein_steps_{name}.{name}_echo"),
+        ('echo = "', f'{name}_echo = "'),
+        ("step-echo", f"step-{name}_echo"),
+        ('"echo {text}"', f'"{name} echo {{text}}"'),
+        ("THEN echo hello", f"THEN {name} echo hello"),
+        ("def echo(", f"def {name}_echo("),
+        ('"echo.py"', f'"{name}_echo.py"'),
+        ('outputs("echo")', f'outputs("{name}_echo")'),
+        ("def test_echo_gives", f"def test_{name}_echo_gives"),
     ]
     for path in sorted(target.rglob("*")):
         if path.is_file():
@@ -43,7 +53,10 @@ def new_package(name: str) -> int:
                 text = text.replace(old, new)
             path.write_text(text, encoding="utf-8")
     (target / "src" / "skein_steps_example").rename(target / "src" / f"skein_steps_{name}")
-    print(f"created {target.relative_to(ROOT)} with the step echo; next: CONTRIBUTING.md")
+    source = target / "src" / f"skein_steps_{name}"
+    (source / "echo.py").rename(source / f"{name}_echo.py")
+    (target / "tests" / "test_echo.py").rename(target / "tests" / f"test_{name}_echo.py")
+    print(f"created {target.relative_to(ROOT)} with the step {name}_echo; next: CONTRIBUTING.md")
     return 0
 
 
@@ -51,7 +64,10 @@ def new_step(package: str, step: str) -> int:
     folder = ROOT / "packages" / package
     module_dir = folder / "src" / f"skein_steps_{package}"
     if not module_dir.is_dir():
-        print(f"no package {package}: create it first with `new.py package {package}`", file=sys.stderr)
+        print(
+            f"no package {package}: create it first with `new.py package {package}`",
+            file=sys.stderr,
+        )
         return 1
     module = module_dir / f"{step}.py"
     test = folder / "tests" / f"test_{step}.py"

@@ -5,7 +5,7 @@ description = "Example steps: the template for new step packages."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
-dependencies = ["skein>=0.2,<1"]
+dependencies = ["skein>=0.2.1,<1"]
 
 [project.entry-points."skein.steps"]
 echo = "skein_steps_example.echo"

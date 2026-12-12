@@ -1,0 +1,19 @@
+[skein]
+features = "features/"
+
+[use]
+steps = ["steps/", "skein-steps-data", "skein-steps-ai"]
+
+[drivers.files]
+use = "skein_drivers_files:LocalFiles"
+
+[drivers.search]
+use = "skein_drivers_search.local:LocalSearch"
+
+# The model is a fake by default: the example runs in a minute without a key. The triage
+# features read their answers from fixtures/model.yaml; features/answer.feature has its own
+# script, fixtures/model-answer.yaml (see README.md). To use OpenAI, run with
+# `--driver model=skein_drivers_model.openai:OpenAIModel` (see README.md).
+[drivers.model]
+use = "fake:fixtures/model.yaml"
+contract = "skein_drivers_model:Model"

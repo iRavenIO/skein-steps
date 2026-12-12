@@ -1,0 +1,69 @@
+# Scripted answers of the fake model for features/answer.feature, in the order of the calls:
+# for each of the six sampled tickets, the answer and then the judge.
+answers:
+  structured:
+    $sequence:
+    - text: '{"answer": "A second charge in the same month usually means two accounts with the same email. Compare the charge on the billing page with your plan; if it is a double charge we refund it within
+        14 days.", "page": "docs/wrong-charge.md"}'
+      data:
+        answer: A second charge in the same month usually means two accounts with the same email. Compare the charge on the billing page with your plan; if it is a double charge we refund it within 14 days.
+        page: docs/wrong-charge.md
+      model: fake
+      input_tokens: 80
+      output_tokens: 40
+      stop_reason: stop
+    - &id001
+      text: '{"passed": true, "score": 0.95, "reason": "Every fact is in the passages."}'
+      data:
+        passed: true
+        score: 0.95
+        reason: Every fact is in the passages.
+      model: fake
+      input_tokens: 120
+      output_tokens: 20
+      stop_reason: stop
+    - text: '{"answer": "Yes: two people can edit the same page at once, and the changes appear after a few seconds.", "page": "docs/teams-and-sharing.md"}'
+      data:
+        answer: 'Yes: two people can edit the same page at once, and the changes appear after a few seconds.'
+        page: docs/teams-and-sharing.md
+      model: fake
+      input_tokens: 80
+      output_tokens: 40
+      stop_reason: stop
+    - *id001
+    - text: '{"answer": "Please update the app to the newest version and restart your device. If the error comes back, send us the time it happened and the page you were on.", "page": "docs/app-crashes.md"}'
+      data:
+        answer: Please update the app to the newest version and restart your device. If the error comes back, send us the time it happened and the page you were on.
+        page: docs/app-crashes.md
+      model: fake
+      input_tokens: 80
+      output_tokens: 40
+      stop_reason: stop
+    - *id001
+    - text: '{"answer": "Open the billing page and compare the charge with your plan. If it still looks wrong, tell us the invoice number and we will check it.", "page": "docs/wrong-charge.md"}'
+      data:
+        answer: Open the billing page and compare the charge with your plan. If it still looks wrong, tell us the invoice number and we will check it.
+        page: docs/wrong-charge.md
+      model: fake
+      input_tokens: 80
+      output_tokens: 40
+      stop_reason: stop
+    - *id001
+    - text: '{"answer": "The pages I have do not say how to change the colours of dark mode. Support will reply to you.", "page": "docs/languages.md"}'
+      data:
+        answer: The pages I have do not say how to change the colours of dark mode. Support will reply to you.
+        page: docs/languages.md
+      model: fake
+      input_tokens: 80
+      output_tokens: 40
+      stop_reason: stop
+    - *id001
+    - text: '{"answer": "Open the billing page and compare the charge with your plan; if you were charged after you cancelled, write to us and we will check it.", "page": "docs/wrong-charge.md"}'
+      data:
+        answer: Open the billing page and compare the charge with your plan; if you were charged after you cancelled, write to us and we will check it.
+        page: docs/wrong-charge.md
+      model: fake
+      input_tokens: 80
+      output_tokens: 40
+      stop_reason: stop
+    - *id001

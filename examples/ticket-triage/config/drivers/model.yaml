@@ -1,0 +1,8 @@
+# Settings of the `model` binding when it uses a real model. The binding in skein.toml is a
+# fake, which takes no settings, so these lines are commented out: after you switch the
+# binding (see README.md), remove the `#` and replace the placeholder with a model name you
+# may use. There is no default model name.
+# The key is a secret and comes only from the environment: SKEIN_DRIVERS__MODEL__API_KEY.
+#
+# model: "REPLACE-WITH-A-MODEL-NAME"
+# max_tokens: 1024
