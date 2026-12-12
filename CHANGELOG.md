@@ -2,6 +2,16 @@
 
 Each package has its own version; this repository tags them `data-v0.1.0` and `ai-v0.1.0`. Both are built for the core's version 0.2.1 (interface 0).
 
+## Unreleased
+
+### skein-steps-ai
+
+- `describe_image`: `WHEN the image {image:file} is described`, with an optional doc string that says what to describe.
+- `label_image`: `WHEN the image {image:file} is labelled as one of {labels:list}`.
+- `read_image`: `WHEN {fields:list} are read from the image {image:file}`.
+- `transcribe`: `WHEN the audio {audio:file} is transcribed`, on the new `speech` driver.
+- Needs `skein-drivers-model` with images and `speech` (its Stage 8).
+
 ## 0.1.0
 
 ### skein-steps-data 0.1.0

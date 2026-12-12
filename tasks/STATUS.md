@@ -49,7 +49,7 @@ Tick a task only when it is done ([README.md](README.md#working-rules)).
 - [x] T8.2 · `label_image`
 - [x] T8.3 · `read_image`
 - [x] T8.4 · `transcribe`
-- [ ] T8.5 · Docs, catalog, a live test
+- [x] T8.5 · Docs, catalog, a live test
 
 ## Stage 9 · Text to speech, version 0.2.0
 
