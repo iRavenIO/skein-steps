@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,9 +24,20 @@ def test_steps_md_is_up_to_date() -> None:
     assert actual == expected, "STEPS.md is out of date: run `uv run python scripts/steps_md.py`"
 
 
-def test_steps_md_lists_the_19_steps_of_both_packages_with_an_example_each() -> None:
+def registered() -> list[str]:
+    """Every step the two packages register in their `skein.steps` entry points."""
+    names: list[str] = []
+    for package in ("data", "ai"):
+        data = tomllib.loads((ROOT / "packages" / package / "pyproject.toml").read_text())
+        names += list(data["project"]["entry-points"]["skein.steps"])
+    return sorted(names)
+
+
+def test_steps_md_lists_every_step_of_both_packages_with_an_example_each() -> None:
     text = (ROOT / "STEPS.md").read_text(encoding="utf-8")
     names = [line[4:] for line in text.splitlines() if line.startswith("### ")]
-    assert names == sorted(names) and len(names) == 19
-    assert text.count("- Safe: yes") == 19  # every step here is safe
-    assert text.count("\n    ") >= 17  # an example line under each step
+    steps = registered()
+    assert len(steps) >= 20  # 19 in 0.1.0, then the image and audio steps
+    assert names == sorted(names) and len(names) == len(steps)
+    assert text.count("- Safe: yes") == len(steps)  # every step here is safe
+    assert text.count("\n    ") >= len(steps) - 2  # an example line under each step
