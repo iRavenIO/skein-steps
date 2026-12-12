@@ -433,6 +433,29 @@ Find the passages of the indexed documents that best match a text. They are writ
 - Safe: yes
 - Id: `skein_steps_ai.retrieve:retrieve`
 
+### transcribe
+
+    WHEN the audio data/call.mp3 is transcribed
+
+Transcribe a recording with the `speech` driver. The whole text goes to a file; `text`
+
+| Parameter | Type | Description |
+|---|---|---|
+| audio | file | The recording; the formats depend on the provider (mp3, wav, m4a, ogg, flac). |
+
+| Output | Type | Rules |
+|---|---|---|
+| transcript | File |  |
+| text | str | text\|max:65536 |
+| characters | int | int\|min:0 |
+| language | str |  |
+| duration_s | float | number\|min:0 |
+
+- Codes: 0 ok, 1 failed
+- Drivers: speech (transcribe); files (write)
+- Safe: yes
+- Id: `skein_steps_ai.transcribe:Transcribe`
+
 ### write_rows
 
     THEN {triage.results} are written to triaged.jsonl

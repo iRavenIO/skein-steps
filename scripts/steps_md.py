@@ -30,6 +30,10 @@ contract = "skein_drivers_model:Model"
 
 [drivers.search]
 use = "skein_drivers_search.local:LocalSearch"
+
+[drivers.speech]
+use = "fake:fixtures/speech.yaml"
+contract = "skein_drivers_model:Speech"
 """
 
 
@@ -40,6 +44,7 @@ def catalog() -> str:
         (project / "skein.toml").write_text(TOML, encoding="utf-8")
         (project / "fixtures").mkdir()
         (project / "fixtures" / "model.yaml").write_text("answers: {}\n", encoding="utf-8")
+        (project / "fixtures" / "speech.yaml").write_text("answers: {}\n", encoding="utf-8")
         skein = Path(sys.executable).parent / "skein"
         done = subprocess.run(
             [str(skein), "catalog", "--format", "md"],

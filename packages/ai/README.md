@@ -1,6 +1,6 @@
 # skein-steps-ai
 
-AI steps for [Skein](https://github.com/iRavenIO/Skein): ask, classify, extract, judge, classify the rows of a file, index documents and retrieve passages. They use the `model` and `search` drivers, and `files` for the row steps ([skein-drivers](https://github.com/iRavenIO/skein-drivers)).
+AI steps for [Skein](https://github.com/iRavenIO/Skein): ask, classify, extract, judge, classify the rows of a file, index documents and retrieve passages; describe, label and read an image; transcribe a recording. They use the `model`, `search` and `speech` drivers, and `files` for the row steps and transcripts ([skein-drivers](https://github.com/iRavenIO/skein-drivers)).
 
 ## Install
 
@@ -21,9 +21,12 @@ use = "skein_drivers_search.local:LocalSearch"
 
 [drivers.files]
 use = "skein_drivers_files:LocalFiles"
+
+[drivers.speech]                                  # only for transcribe
+use = "skein_drivers_model.openai:OpenAISpeech"   # or skein_drivers_model.minimax:MiniMaxSpeech
 ```
 
-The model name goes in `config/drivers/model.yaml`; the key only in the environment: `SKEIN_DRIVERS__MODEL__API_KEY`.
+The model name goes in `config/drivers/model.yaml`; the keys only in the environment: `SKEIN_DRIVERS__MODEL__API_KEY`, `SKEIN_DRIVERS__SPEECH__API_KEY`. The image steps need a provider that takes images (OpenAI, Anthropic, MiniMax).
 
 ## The steps
 
@@ -38,6 +41,10 @@ The model name goes in `config/drivers/model.yaml`; the key only in the environm
 | [`ask_file`](../../wiki/step-ask_file.md) | `WHEN the model is shown {document:file}` (the instruction is the doc string) |
 | [`index_documents`](../../wiki/step-index_documents.md) | `GIVEN the documents {docs:files}` |
 | [`retrieve`](../../wiki/step-retrieve.md) | `GIVEN the {k:int} passages about {text} from {index:file}` |
+| [`describe_image`](../../wiki/step-describe_image.md) | `WHEN the image {image:file} is described` (an optional doc string says what to describe) |
+| [`label_image`](../../wiki/step-label_image.md) | `WHEN the image {image:file} is labelled as one of {labels:list}` |
+| [`read_image`](../../wiki/step-read_image.md) | `WHEN {fields:list} are read from the image {image:file}` |
+| [`transcribe`](../../wiki/step-transcribe.md) | `WHEN the audio {audio:file} is transcribed` (an optional doc string is context) |
 
 Every step that calls a model or a search is cached (`cache=True`) and skipped by a dry run. Every value from data goes into a prompt inside a tag, and the system prompt says that text inside tags is data. To change a prompt, subclass the step in your project and set `SYSTEM`:
 

@@ -11,9 +11,10 @@ from skein import Skein
 from skein.api import Run
 from skein.sdk.driver import Driver
 from skein.testing import fake, run_feature
-from skein_drivers_model import Model
+from skein_drivers_model import Model, Speech
 
 MODEL = "fake:fixtures/model.yaml"
+SPEECH = "fake:fixtures/speech.yaml"
 
 
 def make_completion(
@@ -43,8 +44,10 @@ class Project:
             '[use]\nsteps = ["skein-steps-ai", "skein-steps-data"]\n\n'
             f'[drivers.model]\nuse = "{MODEL}"\ncontract = "skein_drivers_model:Model"\n\n'
             '[drivers.files]\nuse = "skein_drivers_files:LocalFiles"\n\n'
-            '[drivers.search]\nuse = "skein_drivers_search.local:LocalSearch"\n'
+            '[drivers.search]\nuse = "skein_drivers_search.local:LocalSearch"\n\n'
+            f'[drivers.speech]\nuse = "{SPEECH}"\ncontract = "skein_drivers_model:Speech"\n'
         )
+        (root / "fixtures" / "speech.yaml").write_text("answers: {}\n")
 
     def write(self, name: str, content: str | bytes) -> Path:
         path = self.root / name
@@ -59,6 +62,10 @@ class Project:
             script["structured"] = {"$sequence": list(answers)}
         script.update(named)
         return fake(Model, answers=script)
+
+    def speech(self, **answers: Any) -> Driver:
+        """A fake speech driver with scripted answers by capability."""
+        return fake(Speech, answers=answers)
 
     def add_step(self, code: str) -> None:
         """A step of the project itself, in `steps/`, before the package's."""

@@ -30,4 +30,5 @@ None.
 - [`read_image`](step-read_image.md): Read named values from an image with a model.
 - [`read_rows`](step-read_rows.md): Give every item of a list file. For small files: the outputs are limited to
 - [`retrieve`](step-retrieve.md): Find the passages of the indexed documents that best match a text. They are written to
+- [`transcribe`](step-transcribe.md): Transcribe a recording with the `speech` driver. The whole text goes to a file; `text`
 - [`write_rows`](step-write_rows.md): Write a list to a file in the work directory; the format follows the extension.
