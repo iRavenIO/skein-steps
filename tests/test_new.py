@@ -1,4 +1,4 @@
-"""`scripts/new.py package` and `step` make code that lints and passes its own tests (T1.2)."""
+"""`scripts/new.py package` and `step` make code that lints and passes its own tests."""
 
 from __future__ import annotations
 
@@ -58,11 +58,12 @@ def test_the_readme_of_a_new_package_begins_with_a_flow_that_runs(tmp_path: Path
     assert made.returncode == 0, made.stderr
     package = repository / "packages" / "demo"
     text = (package / "README.md").read_text(encoding="utf-8")
-    page = readme.read(text, "../../")
+    page = readme.read(text, readme.RAW)
     assert page.name == "skein-steps-demo"
     assert "template" not in text
-    assert "[`demo_echo`](../../wiki/step-demo_echo.md) | `THEN demo echo {text}`" in text
-    assert "subdirectory=packages/demo" in text
+    page_url = "https://github.com/iRavenIO/skein-steps/blob/main/wiki/step-demo_echo.md"
+    assert f"[`demo_echo`]({page_url}) | `THEN demo echo {{text}}`" in text
+    assert "uv add skein-steps-demo " in text
     assert "uv run pytest packages/demo -q\nuv run skein lint packages/demo\n" in text
     for page_of_a_folder in (
         package / "src/skein_steps_demo/README.md",
@@ -96,7 +97,17 @@ def test_bad_names_and_existing_ones_are_refused(tmp_path: Path) -> None:
     assert run(sys.executable, script, "step", "demo", "demo_echo", cwd=repository).returncode == 1
 
 
-def test_the_next_workflow_is_valid_yaml_and_runs_make_check() -> None:
-    workflow = yaml.safe_load((ROOT / ".github" / "ci.next.yml").read_text())
+def test_a_step_for_a_package_without_the_table_writes_no_file(tmp_path: Path) -> None:
+    repository = layout(tmp_path)
+    script = "scripts/new.py"
+    assert run(sys.executable, script, "package", "demo", cwd=repository).returncode == 0
+    package = repository / "packages" / "demo"
+    (package / "pyproject.toml").write_text('[project]\nname = "skein-steps-demo"\n')
+    assert run(sys.executable, script, "step", "demo", "sum_up", cwd=repository).returncode == 1
+    assert not list(package.rglob("*sum_up.py"))
+
+
+def test_the_workflow_is_valid_yaml_and_runs_make_check() -> None:
+    workflow = yaml.safe_load((ROOT / ".github" / "workflows" / "ci.yml").read_text())
     steps = workflow["jobs"]["check"]["steps"]
     assert any(step.get("run") == "make check" for step in steps)

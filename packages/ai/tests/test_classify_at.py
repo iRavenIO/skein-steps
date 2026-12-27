@@ -1,4 +1,4 @@
-"""Probabilities, the threshold and the backends of `classify` and `classify_at` (T10.5)."""
+"""Probabilities, the threshold and the backends of `classify` and `classify_at`."""
 
 from __future__ import annotations
 

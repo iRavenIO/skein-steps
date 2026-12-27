@@ -1,4 +1,4 @@
-"""flows/triage-v040.skein runs without a key, and each new flow does its part (T10.4)."""
+"""flows/triage-v040.skein runs without a key, and each new flow does its part."""
 
 from __future__ import annotations
 

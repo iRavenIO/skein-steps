@@ -51,7 +51,7 @@ The importable code of the package [`skein-steps-ai`](../../README.md).
 
 ## Dependencies
 
-`skein` and the contracts of `files`, `model` (with `speech`) and `search`. The extras `decide`, `forecast` and `vectors` bring one more contract each. The steps for video need `ffmpeg` and `ffprobe` on the machine.
+`skein-core` and the contracts of `files`, `model` (with `speech`) and `search`. The extras `decide`, `forecast` and `vectors` bring one more contract each. The steps for video need `ffmpeg` and `ffprobe` on the machine.
 
 ## Rules here
 

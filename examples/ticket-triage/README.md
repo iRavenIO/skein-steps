@@ -59,7 +59,7 @@ The fake model needs its own script for this flow (`fixtures/model-answer.yaml`:
 
 ## Every ticket to an answer
 
-`flows/triage-v040.skein` takes ten tickets of two companies from text to an answer, and shows what version 0.4 and later of Skein added. It runs without a key: `fixtures/rule_model.py` answers from a few words.
+`flows/triage-v040.skein` takes ten tickets of two companies from text to an answer, and shows more of the language. It runs without a key: `fixtures/rule_model.py` answers from a few words.
 
 ```console
 skein run flows/triage-v040.skein --input tickets=data/tickets-v040.csv
@@ -93,6 +93,6 @@ It needs a real model and `data/big.csv`, which is not in the repository: [flows
 
 A run that stops half way is continued with `skein resume <run-id>`: the passes that are done are not run again, and the model is not asked about their rows. (The result cache is on by default and also spares the rows of a rerun.)
 
-## Not finished
+## Limits
 
-Not run on a real model here. [tests/](tests/README.md) has a test for it, which needs a key and the name of a model.
+Not run on a real model. [tests/](tests/README.md) has a test for it, which needs a key and the name of a model.

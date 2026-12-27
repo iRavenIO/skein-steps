@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 import pytest
-from readme import absolute_path, logo, not_installed, read, run, same
+from readme import absolute_path, logo, not_installed, read, run, same, up_of
 
 ROOT = Path(__file__).resolve().parent.parent
 # The README files that show what a package does. The one of a folder is an index and has no logo.
@@ -31,7 +31,12 @@ def headings(text: str) -> list[str]:
 @pytest.mark.parametrize("folder", READMES[1:])
 def test_every_package_has_the_same_headings_in_the_same_order(folder: str) -> None:
     found = headings((ROOT / folder / "README.md").read_text(encoding="utf-8"))
-    assert [name for name in found if not MORE.fullmatch(name)] == [*HEADINGS, "Test"]
+    assert [name for name in found if not MORE.fullmatch(name)] == [
+        *HEADINGS,
+        "Limits",
+        "Faults",
+        "Test",
+    ]
     assert found[: len(HEADINGS)] == HEADINGS and found[-1] == "Test"
 
 
@@ -70,8 +75,7 @@ def test_a_package_says_of_each_step_whether_it_is_safe_to_repeat(folder: str) -
 @pytest.mark.parametrize("folder", READMES)
 def test_the_readme_begins_with_a_flow_that_gives_this_output(folder: str) -> None:
     path = ROOT / folder / "README.md"
-    up = "../" * (len(path.relative_to(ROOT).parts) - 1)
-    readme = read(path.read_text(encoding="utf-8"), up)
+    readme = read(path.read_text(encoding="utf-8"), up_of(path, ROOT))
     output = run(readme, not_installed(path.parent))
     assert same(output, readme.output), output
 

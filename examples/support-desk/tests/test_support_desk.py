@@ -1,4 +1,4 @@
-"""The support desk answers each ticket once, by email or with an issue (T11.10)."""
+"""The support desk answers each ticket once, by email or with an issue."""
 
 from __future__ import annotations
 

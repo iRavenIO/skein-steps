@@ -21,15 +21,15 @@ PACKAGES = {
     "github": "skein_steps_github",
 }
 VERSIONS = {
-    "data": "0.4.2",
-    "ai": "0.4.2",
-    "http": "0.1.1",
-    "email": "0.1.1",
-    "mcp": "0.1.1",
-    "slack": "0.1.1",
-    "jira": "0.1.1",
-    "gitlab": "0.1.1",
-    "github": "0.1.1",
+    "data": "0.4.3",
+    "ai": "0.4.3",
+    "http": "0.1.2",
+    "email": "0.1.2",
+    "mcp": "0.1.2",
+    "slack": "0.1.2",
+    "jira": "0.1.2",
+    "gitlab": "0.1.2",
+    "github": "0.1.2",
 }
 # the cores each package works with: from the first of interface 1 to the last before interface 2
 CORE = "skein-core>=0.9,<2"
@@ -127,8 +127,8 @@ def test_the_changelog_has_an_entry_for_each_package() -> None:
     sections = text.split("\n## ")[1:]
     if sections[0].startswith("Unreleased\n"):  # what changed since the newest version
         sections = sections[1:]
-    newest, _, before = sections[:3]
-    assert newest.startswith("0.5.0\n") and before.startswith("0.4.0\n")
+    newest, _, _, before = sections[:4]
+    assert newest.startswith("0.5.1\n") and before.startswith("0.4.0\n")
     for name, version in VERSIONS.items():
         assert f"### skein-steps-{name} {version}\n" in newest
     assert "### skein-steps-data 0.4.0\n" in before and "### skein-steps-ai 0.4.0\n" in before

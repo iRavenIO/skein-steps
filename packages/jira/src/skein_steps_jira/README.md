@@ -21,7 +21,7 @@ The importable code of the package [`skein-steps-jira`](../../README.md).
 
 ## Dependencies
 
-`skein` and the contract `Jira` of `skein-drivers-jira`.
+`skein-core` and the contract `Jira` of `skein-drivers-jira`.
 
 ## Rules here
 

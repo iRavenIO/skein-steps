@@ -47,8 +47,22 @@ START = re.compile(
 )
 
 
+RAW = "https://raw.githubusercontent.com/iRavenIO/skein-steps/main/"
+
+
+def up_of(path: Path, root: Path) -> str:
+    """What leads from a page to the root. The page of a package is also shown on PyPI, so it
+    takes its picture from a full address."""
+    parts = path.relative_to(root).parts
+    if parts[-1] == "README.md" and (
+        parts[:-1] == ("templates", "package") or (len(parts) == 3 and parts[0] == "packages")
+    ):
+        return RAW
+    return "../" * (len(parts) - 1)
+
+
 def logo(up: str) -> str:
-    """The one picture a page may have. `up` leads from its folder to the root."""
+    """The one picture a page may have. `up` comes before the path of the logo from the root."""
     return (
         "<picture>\n"
         f'  <source media="(prefers-color-scheme: dark)" srcset="{up}docs/logo/skein-white.svg">\n'
@@ -203,7 +217,7 @@ def main(folders: list[str]) -> int:
         name = path.relative_to(ROOT)
         text = path.read_text(encoding="utf-8")
         try:
-            readme = read(text, "../" * (len(name.parts) - 1))
+            readme = read(text, up_of(ROOT / name, ROOT))
             output = run(readme, not_installed(path.parent))
         except ValueError as error:
             print(f"{name}: {error}", file=sys.stderr)

@@ -1,4 +1,4 @@
-"""Tests of `video_frames_at_scene_changes` (T10.10)."""
+"""Tests of `video_frames_at_scene_changes`."""
 
 from __future__ import annotations
 

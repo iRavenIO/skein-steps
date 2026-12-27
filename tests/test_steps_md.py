@@ -1,4 +1,4 @@
-"""`STEPS.md` is `skein catalog --format md` of a project that uses every package (T7.1)."""
+"""`STEPS.md` is `skein catalog --format md` of a project that uses every package."""
 
 from __future__ import annotations
 

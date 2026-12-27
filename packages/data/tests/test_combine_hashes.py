@@ -1,4 +1,4 @@
-"""Tests of `combine_hashes`, and the whole path: chunks, hashes, combined hash (T5.2)."""
+"""Tests of `combine_hashes`, and the whole path: chunks, hashes, combined hash."""
 
 from __future__ import annotations
 

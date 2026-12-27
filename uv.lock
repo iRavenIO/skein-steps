@@ -941,16 +941,16 @@ wheels = [
 
 [[package]]
 name = "skein-core"
-version = "0.11.0"
-source = { git = "https://github.com/iRavenIO/Skein?branch=main#d90be761309622b3c2c1f1149ecbf0cefdcaa515" }
+version = "0.11.1"
+source = { git = "https://github.com/iRavenIO/Skein?branch=main#611c1f26cd215006238f64c07213e1f388a38bd3" }
 dependencies = [
     { name = "pyyaml" },
 ]
 
 [[package]]
 name = "skein-drivers-decide"
-version = "0.1.2"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fdecide&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.1.3"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fdecide&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "httpx2" },
     { name = "skein-core" },
@@ -958,16 +958,16 @@ dependencies = [
 
 [[package]]
 name = "skein-drivers-email"
-version = "0.1.1"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Femail&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.1.2"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Femail&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "skein-core" },
 ]
 
 [[package]]
 name = "skein-drivers-files"
-version = "0.3.2"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Ffiles&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.3.3"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Ffiles&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "ijson" },
     { name = "pyyaml" },
@@ -976,16 +976,16 @@ dependencies = [
 
 [[package]]
 name = "skein-drivers-forecast"
-version = "0.2.1"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fforecast&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.2.2"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fforecast&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "skein-core" },
 ]
 
 [[package]]
 name = "skein-drivers-github"
-version = "0.1.1"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fgithub&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.1.2"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fgithub&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "skein-core" },
     { name = "skein-drivers-openapi" },
@@ -993,8 +993,8 @@ dependencies = [
 
 [[package]]
 name = "skein-drivers-gitlab"
-version = "0.1.1"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fgitlab&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.1.2"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fgitlab&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "skein-core" },
     { name = "skein-drivers-openapi" },
@@ -1002,8 +1002,8 @@ dependencies = [
 
 [[package]]
 name = "skein-drivers-http"
-version = "0.1.1"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fhttp&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.1.2"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fhttp&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "httpx2" },
     { name = "skein-core" },
@@ -1012,8 +1012,8 @@ dependencies = [
 
 [[package]]
 name = "skein-drivers-jira"
-version = "0.1.1"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fjira&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.1.2"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fjira&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "httpx2" },
     { name = "skein-core" },
@@ -1022,16 +1022,16 @@ dependencies = [
 
 [[package]]
 name = "skein-drivers-local"
-version = "0.1.1"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Flocal&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.1.2"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Flocal&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "skein-core" },
 ]
 
 [[package]]
 name = "skein-drivers-mcp"
-version = "0.1.1"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fmcp&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.1.2"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fmcp&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "httpx2" },
     { name = "skein-core" },
@@ -1039,8 +1039,8 @@ dependencies = [
 
 [[package]]
 name = "skein-drivers-model"
-version = "0.4.1"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fmodel&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.4.2"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fmodel&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "skein-core" },
 ]
@@ -1055,8 +1055,8 @@ openai = [
 
 [[package]]
 name = "skein-drivers-openapi"
-version = "0.8.0"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fopenapi&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.8.1"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fopenapi&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "httpx2" },
     { name = "pyyaml" },
@@ -1065,16 +1065,16 @@ dependencies = [
 
 [[package]]
 name = "skein-drivers-search"
-version = "0.3.3"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fsearch&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.3.4"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fsearch&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "skein-core" },
 ]
 
 [[package]]
 name = "skein-drivers-slack"
-version = "0.1.1"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fslack&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.1.2"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fslack&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "httpx2" },
     { name = "skein-core" },
@@ -1083,15 +1083,15 @@ dependencies = [
 
 [[package]]
 name = "skein-drivers-vectors"
-version = "0.1.2"
-source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fvectors&branch=main#7ef5039091747b3ff9f2c01841e7c91b60fee6d0" }
+version = "0.1.3"
+source = { git = "https://github.com/iRavenIO/skein-drivers?subdirectory=packages%2Fvectors&branch=main#dad6ad31001df62aa75d01c3177010365ff88f64" }
 dependencies = [
     { name = "skein-core" },
 ]
 
 [[package]]
 name = "skein-steps-ai"
-version = "0.4.2"
+version = "0.4.3"
 source = { editable = "packages/ai" }
 dependencies = [
     { name = "skein-core" },
@@ -1125,7 +1125,7 @@ provides-extras = ["decide", "forecast", "vectors"]
 
 [[package]]
 name = "skein-steps-data"
-version = "0.4.2"
+version = "0.4.3"
 source = { editable = "packages/data" }
 dependencies = [
     { name = "skein-core" },
@@ -1140,7 +1140,7 @@ requires-dist = [
 
 [[package]]
 name = "skein-steps-email"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/email" }
 dependencies = [
     { name = "skein-core" },
@@ -1155,7 +1155,7 @@ requires-dist = [
 
 [[package]]
 name = "skein-steps-github"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/github" }
 dependencies = [
     { name = "skein-core" },
@@ -1170,7 +1170,7 @@ requires-dist = [
 
 [[package]]
 name = "skein-steps-gitlab"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/gitlab" }
 dependencies = [
     { name = "skein-core" },
@@ -1185,7 +1185,7 @@ requires-dist = [
 
 [[package]]
 name = "skein-steps-http"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/http" }
 dependencies = [
     { name = "pyyaml" },
@@ -1202,7 +1202,7 @@ requires-dist = [
 
 [[package]]
 name = "skein-steps-jira"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/jira" }
 dependencies = [
     { name = "skein-core" },
@@ -1217,7 +1217,7 @@ requires-dist = [
 
 [[package]]
 name = "skein-steps-mcp"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/mcp" }
 dependencies = [
     { name = "pyyaml" },
@@ -1234,7 +1234,7 @@ requires-dist = [
 
 [[package]]
 name = "skein-steps-slack"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "packages/slack" }
 dependencies = [
     { name = "skein-core" },

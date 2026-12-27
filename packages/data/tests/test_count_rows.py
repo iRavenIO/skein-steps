@@ -1,4 +1,4 @@
-"""Tests of `count_rows` (T2.1)."""
+"""Tests of `count_rows`."""
 
 from __future__ import annotations
 
@@ -67,7 +67,7 @@ def test_count_rows_keeps_memory_flat(project: Any, tmp_path: Path) -> None:
         "GIVEN the files matching data/*",
     ],
 )
-def test_every_step_here_is_safe(project: Any, line: str) -> None:
+def test_the_steps_that_read_are_safe(project: Any, line: str) -> None:
     project.write("data/t.csv", CSV)
     path = project.root / "flows" / "safe.skein"
     path.write_text(f"FLOW: Safe\n\n  {line}\n")

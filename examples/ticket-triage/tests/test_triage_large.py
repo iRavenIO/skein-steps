@@ -1,4 +1,4 @@
-"""The large flow: 20 000 rows, 40 passes of 500, crash and resume (T5.5)."""
+"""The large flow: 20 000 rows, 40 passes of 500, crash and resume."""
 
 from __future__ import annotations
 

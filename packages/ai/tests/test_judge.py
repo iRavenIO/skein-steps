@@ -1,4 +1,4 @@
-"""Tests of `judge` (T3.2)."""
+"""Tests of `judge`."""
 
 from __future__ import annotations
 
@@ -45,11 +45,7 @@ def test_judge_passed_gives_code_0_and_the_verdict(project: Any, completion: Any
         "issues": [],
     }
     [(_, sent)] = model.calls
-    assert (
-        "<rubric>\nPass if the answer is polite.\n</rubric>"
-        in sent["prompt"].replace("<rubric>", "<rubric>\n").replace("</rubric>", "\n</rubric>")
-        or "Pass if the answer is polite." in sent["prompt"]
-    )
+    assert "<rubric>Pass if the answer is polite.</rubric>" in sent["prompt"]
     assert "<answer>Thank you!</answer>" in sent["prompt"] and sent["system"] == module.SYSTEM
 
 

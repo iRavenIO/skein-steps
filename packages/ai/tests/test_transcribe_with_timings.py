@@ -1,4 +1,4 @@
-"""Tests of `transcribe_with_timings` (T10.10)."""
+"""Tests of `transcribe_with_timings`."""
 
 from __future__ import annotations
 

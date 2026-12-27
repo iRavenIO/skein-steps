@@ -16,7 +16,7 @@ The importable code of the package [`skein-steps-mcp`](../../README.md).
 
 ## Dependencies
 
-`skein`, the contract `Mcp` of `skein-drivers-mcp`, and PyYAML.
+`skein-core`, the contract `Mcp` of `skein-drivers-mcp`, and PyYAML.
 
 ## Rules here
 

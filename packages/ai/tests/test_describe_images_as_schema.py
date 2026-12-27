@@ -1,4 +1,4 @@
-"""Tests of `describe_images_as_schema` (T10.11)."""
+"""Tests of `describe_images_as_schema`."""
 
 from __future__ import annotations
 

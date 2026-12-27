@@ -19,7 +19,7 @@ The importable code of the package [`skein-steps-http`](../../README.md).
 
 ## Dependencies
 
-`skein`, the contract `Http` of `skein-drivers-http`, and PyYAML for the headers.
+`skein-core`, the contract `Http` of `skein-drivers-http`, and PyYAML for the headers.
 
 ## Rules here
 

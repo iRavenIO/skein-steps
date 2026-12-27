@@ -16,7 +16,7 @@ The importable code of the package [`skein-steps-slack`](../../README.md).
 
 ## Dependencies
 
-`skein` and the contract `Slack` of `skein-drivers-slack`.
+`skein-core` and the contract `Slack` of `skein-drivers-slack`.
 
 ## Rules here
 

@@ -1,4 +1,4 @@
-"""Tests of `join_files` (T5.2)."""
+"""Tests of `join_files`."""
 
 from __future__ import annotations
 
@@ -70,11 +70,8 @@ def test_join_files_csv_has_the_header_once(project: Any) -> None:
     run = join(project, ["data/a.csv", "data/b.csv"], "all.csv")
     assert run.status == "passed", run.explain()
     assert text_of(run) == "id,text\n1,a\n2,b\n3,c\n"
-    tsv = (
-        project.write("data/a.tsv", "id\ttext\n1\ta\n"),
-        project.write("data/b.tsv", "id\ttext\n2\tb\n"),
-    )
-    assert tsv
+    project.write("data/a.tsv", "id\ttext\n1\ta\n")
+    project.write("data/b.tsv", "id\ttext\n2\tb\n")
     again = join(project, ["data/a.tsv", "data/b.tsv"], "all.tsv")
     assert text_of(again) == "id\ttext\n1\ta\n2\tb\n"
 

@@ -1,6 +1,6 @@
 [project]
 name = "skein-steps-http"
-version = "0.1.1"
+version = "0.1.2"
 description = "Steps that call any REST API."
 readme = "README.md"
 license = "Apache-2.0"

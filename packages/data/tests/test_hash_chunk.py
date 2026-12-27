@@ -1,4 +1,4 @@
-"""Tests of `hash_chunk` (T5.2)."""
+"""Tests of `hash_chunk`."""
 
 from __future__ import annotations
 

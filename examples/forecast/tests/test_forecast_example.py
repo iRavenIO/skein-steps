@@ -1,4 +1,4 @@
-"""The forecast example runs on fakes (T10.6)."""
+"""The forecast example runs on fakes."""
 
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def test_the_series_of_the_file_reaches_the_driver(tmp_path: Path) -> None:
     assert len(sent["series"]) == 200 and sent["horizon"] == 14
 
 
-# T11.9: the same line with a model that runs beside the run
+# The same line with a model that runs beside the run
 
 
 @pytest.fixture

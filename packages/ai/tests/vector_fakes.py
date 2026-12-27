@@ -1,4 +1,4 @@
-"""What the tests of `index_vectors` and `retrieve_similar` share (T10.7)."""
+"""What the tests of `index_vectors` and `retrieve_similar` share."""
 
 from __future__ import annotations
 

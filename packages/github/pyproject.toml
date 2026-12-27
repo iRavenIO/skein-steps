@@ -1,6 +1,6 @@
 [project]
 name = "skein-steps-github"
-version = "0.1.1"
+version = "0.1.2"
 description = "Steps that read, open and comment on the pull requests and issues of GitHub."
 readme = "README.md"
 license = "Apache-2.0"

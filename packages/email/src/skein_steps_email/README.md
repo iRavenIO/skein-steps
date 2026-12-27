@@ -16,7 +16,7 @@ The importable code of the package [`skein-steps-email`](../../README.md).
 
 ## Dependencies
 
-`skein` and the contract `Email` of `skein-drivers-email`.
+`skein-core` and the contract `Email` of `skein-drivers-email`.
 
 ## Rules here
 

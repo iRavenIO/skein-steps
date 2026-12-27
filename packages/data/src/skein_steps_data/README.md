@@ -22,7 +22,7 @@ The importable code of the package [`skein-steps-data`](../../README.md).
 
 ## Dependencies
 
-`skein` and the contract `Files` of `skein-drivers-files`.
+`skein-core` and the contract `Files` of `skein-drivers-files`.
 
 ## Rules here
 

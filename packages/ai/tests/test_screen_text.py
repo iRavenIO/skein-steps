@@ -1,4 +1,4 @@
-"""Tests of `screen_text`, the rules (T10.9)."""
+"""Tests of `screen_text`, the rules."""
 
 from __future__ import annotations
 

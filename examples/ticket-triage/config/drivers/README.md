@@ -32,7 +32,3 @@ This command calls a paid service.
 ```console
 uv run pytest examples/ticket-triage -q
 ```
-
-## Not finished
-
-No run on a real model was made in this repository.

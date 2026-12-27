@@ -1,4 +1,4 @@
-"""Tests of `retrieve_under` (T10.3)."""
+"""Tests of `retrieve_under`."""
 
 from __future__ import annotations
 

@@ -31,7 +31,7 @@ So a package stays small, and a flow stays a readable plan: generic lines from p
 - **Safe.** Every capability that a step of `data` and `ai` declares is read-only or idempotent ([skein-drivers docs](https://github.com/iRavenIO/skein-drivers)), so each of those steps is safe: retried and re-run on resume. In a package for a service, a step that changes something outside may be not safe: it has one attempt and is not run again on resume. `ONCE` under its line also keeps a later run from doing it again. The section of the package says which steps are safe, and its `tests/test_safety.py` checks each.
 - **Rules.** Parameters and outputs with a fixed shape declare validation rules ([core docs/20 · Validation rules](https://github.com/iRavenIO/Skein/blob/main/docs/20-language.md#validation-rules)), so the core checks them and the step code does not.
 - **Cache.** Every step that calls `model` or `search` declares `cache=True` ([core docs/20 · The result cache](https://github.com/iRavenIO/Skein/blob/main/docs/20-language.md#the-result-cache)): running a flow again after changing one line does not ask the model again for the lines before it.
-- **Dry run.** A dry run skips every step whose capabilities are not all read-only (every `model` call, and every step that writes a file). Such a step declares `dry_outputs` for every output; a `File` or a `Rows` there is the file or the rows the step would have made, and a dry run commits a reference to it without creating it (core pull request #10).
+- **Dry run.** A dry run skips every step whose capabilities are not all read-only (every `model` call, and every step that writes a file). Such a step declares `dry_outputs` for every output; a `File` or a `Rows` there is the file or the rows the step would have made, and a dry run commits a reference to it without creating it.
 - **Files.** Every data file is a `file` parameter, so the planner checks it and lists it in `job.inputs`. No step writes into the project: outputs go to `ctx.workdir` and come back as `File` ([core docs/19, rule 9](https://github.com/iRavenIO/Skein/blob/main/docs/19-large-sources.md#the-rules)).
 - **The answer of a service.** A step of a package for a service writes the file of an answer itself, into `ctx.workdir`, without the `files` driver. So a step that only reads stays read-only and runs in a dry run.
 - **No problem-specific behaviour.** No step reads a column, a label or a policy it was not given as a parameter.
@@ -497,7 +497,7 @@ The start steps read the inputs of the run and ask GitHub nothing. GitHub Action
 
 ## Large sources
 
-Steps for outlines over large files ([core docs/20 · Outlines](https://github.com/iRavenIO/Skein/blob/main/docs/20-language.md#outlines), [core docs/19](https://github.com/iRavenIO/Skein/blob/main/docs/19-large-sources.md)). They are part of version 0.1.0 of both packages.
+Steps for outlines over large files ([core docs/20 · Outlines](https://github.com/iRavenIO/Skein/blob/main/docs/20-language.md#outlines), [core docs/19](https://github.com/iRavenIO/Skein/blob/main/docs/19-large-sources.md)).
 
 An outline over a list file needs **no** step to prepare it: `PER [row] IN {input.tickets}` indexes the file in a job of the core, and `{row.text}` reaches a step as a value. The steps below are for what that does not cover.
 
@@ -523,13 +523,12 @@ An outline over a list file needs **no** step to prepare it: `PER [row] IN {inpu
 - `classify_slice` behaves like `classify_rows` (row retries, logging, memory) on rows `start` to `stop − 1` of an outline's `IN BATCHES OF n` part, and writes `ctx.workdir/part-<start>.jsonl`. The two share their code in one module. `cache=True`.
 - `ask_file` reads the document as text, sends it with the doc string as the instruction, and writes the answer to `ctx.workdir/answer.md`; `characters` is the answer's length. It is the way to give or get more than 64 KiB of text. `cache=True`.
 - `ask` fails with `Result.fail("the answer is N characters; use ask_file for long answers")` when its answer is over 64 KiB, instead of returning it.
-- `index_rows` of the 0.2.0 plan is gone: the core indexes list files itself.
 
 Dry outputs: `classify_slice`: `output: File("part.jsonl")`, `rows: 0`, `counts: {}`; `ask_file`: `answer: File("answer.md")`, `characters: 0`; `index_files`: a `Rows` with no rows, `count: 0`; `write_rows`, `join_files`, `evaluate`, `index_documents` and `retrieve`: their files, `0` and empty values.
 
 ## Images and audio
 
-Steps for images and recordings ([skein-drivers docs/model.md · Images](https://github.com/iRavenIO/skein-drivers/blob/main/docs/model.md#images), [docs/speech.md](https://github.com/iRavenIO/skein-drivers/blob/main/docs/speech.md)). Version 0.2.0 of `skein-steps-ai`.
+Steps for images and recordings ([skein-drivers docs/model.md · Images](https://github.com/iRavenIO/skein-drivers/blob/main/docs/model.md#images), [docs/speech.md](https://github.com/iRavenIO/skein-drivers/blob/main/docs/speech.md)).
 
 | Name | Line | Capabilities | Outputs |
 |---|---|---|---|
@@ -544,7 +543,7 @@ Steps for images and recordings ([skein-drivers docs/model.md · Images](https:/
 - `label_image` and `read_image` work like `classify` and `extract`, with the image in place of the text: the same schemas, the same checks of labels and fields, and a label outside `labels` fails with `Result.fail`.
 - `transcribe` writes the whole text to `ctx.workdir/transcript.txt` (`transcript`). `text` is the same text when it is at most 64 KiB; a longer one gives `text: ""` and a `warning` record that names the file, so it never passes on half a transcript. The doc string, when there is one, is context for the provider (names, terms); a provider without the `prompt` flow fails the line with its `DriverError`.
 - A provider that lacks a feature (a transcription prompt on MiniMax, for example) fails the line with the driver's `DriverError(retryable=False)`, which names the provider and the feature. The steps do not check features themselves: the driver is the one place that knows. Anthropic has no `speech` implementation, so a project that uses `transcribe` binds `speech` to OpenAI or MiniMax.
-- `speak` (version 0.2.0) says `text` with the `speech` driver and writes `ctx.workdir/<name>`; `name` is a file name, not a path, and its extension is the audio format (`hello.mp3`, `hello.wav`; the provider's list decides). The voice is the binding's `voice` setting. A name with a folder in it, or without an extension, fails with `Result.fail` before the driver is called. Dry outputs: `audio: File("speech.mp3")`, `bytes: 0`. `cache=True`.
+- `speak` says `text` with the `speech` driver and writes `ctx.workdir/<name>`; `name` is a file name, not a path, and its extension is the audio format (`hello.mp3`, `hello.wav`; the provider's list decides). The voice is the binding's `voice` setting. A name with a folder in it, or without an extension, fails with `Result.fail` before the driver is called. Dry outputs: `audio: File("speech.mp3")`, `bytes: 0`. `cache=True`.
 - All four: `cache=True`; a dry run skips them. Dry outputs: `describe_image`: `description: "(dry run)"`; `label_image`: `label: "(dry run)"`, `reason: ""`; `read_image`: `data: {}`; `transcribe`: `transcript: File("transcript.txt")`, `text: ""`, `characters: 0`, `language: ""`, `duration_s: 0.0`.
 - System prompts (`SYSTEM`) follow the rules of [Prompts](#prompts): text from data stays inside tags.
 
@@ -620,8 +619,6 @@ FLOW: Triage support tickets, one at a time
 ```
 
 `{triage.results}` is the list of labels in the order of the tickets. A project whose passes do more returns a `File` from each pass, and `write_rows` writes the rows of every file.
-
-The exact line syntax follows the core's [docs/04](https://github.com/iRavenIO/Skein/blob/main/docs/04-flow-language.md); if a line above does not parse as written, the flow is adjusted to the language, never the other way, and the change is recorded.
 
 Running it with OpenAI: `skein run flows/triage.skein --driver model=skein_drivers_model.openai:OpenAIModel` with `SKEIN_DRIVERS__MODEL__API_KEY` set. The run log is in `logs/triage/<run-id>.jsonl`.
 

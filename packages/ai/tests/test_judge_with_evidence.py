@@ -1,4 +1,4 @@
-"""Tests of `judge_with_evidence` (T10.1)."""
+"""Tests of `judge_with_evidence`."""
 
 from __future__ import annotations
 

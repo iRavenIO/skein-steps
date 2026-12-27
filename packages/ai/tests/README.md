@@ -49,7 +49,7 @@ The tests of [`skein-steps-ai`](../README.md). Each builds a small project in a 
 
 - No network and no key. The answers come from the fakes of the drivers.
 - The video tests need `ffmpeg` and are skipped without it.
-- A test marked `live` is off by default and costs money. The top of [test_live_media.py](test_live_media.py) lists the variables it needs. Load the keys into the environment; never write them to a file. The live tests have not been run: there were no keys.
+- A test marked `live` is off by default and costs money. The top of [test_live_media.py](test_live_media.py) lists the variables it needs. Load the keys into the environment; never write them to a file. The live tests were not run with a real model.
 
 ## Test
 

@@ -1,4 +1,4 @@
-"""Tests of `classify_rows` (T3.3)."""
+"""Tests of `classify_rows`."""
 
 from __future__ import annotations
 

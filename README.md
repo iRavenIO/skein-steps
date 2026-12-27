@@ -51,10 +51,12 @@ id,text
 
 ## Install
 
+The first release on PyPI is being prepared. Until it is there, write the address behind the name, as in `uv add "skein-steps-data @ git+https://github.com/iRavenIO/skein-steps#subdirectory=packages/data"`.
+
 Add the packages that your flow uses to your project:
 
 ```console
-uv add "skein-steps-data @ git+https://github.com/iRavenIO/skein-steps#subdirectory=packages/data"
+uv add skein-steps-data    # or: pip install skein-steps-data
 ```
 
 A package brings the core and its drivers. The drivers are in [skein-drivers](https://github.com/iRavenIO/skein-drivers).
@@ -74,6 +76,8 @@ A package brings the core and its drivers. The drivers are in [skein-drivers](ht
 | [`skein-steps-github`](packages/github/README.md) | read, open and comment on the pull requests and issues of GitHub, and start a flow from GitHub Actions | the `github` driver |
 
 Every step on one page: [STEPS.md](STEPS.md). One page for each step: [wiki/](wiki/Home.md). The rules, and what a step refuses: [docs/steps.md](docs/steps.md).
+
+Questions that people ask, with the answer first: [docs/questions.md](docs/questions.md).
 
 These packages hold only steps that many projects would write the same way. The logic of one problem (when to escalate, what makes an answer valid) is a step in that project's own `steps/` folder: [docs/steps.md · What belongs in a package](docs/steps.md#what-belongs-in-a-package).
 
@@ -98,9 +102,9 @@ Adding a step: [CONTRIBUTING.md](CONTRIBUTING.md). What each folder holds: [docs
 
 ## Status
 
-Version 0.5.0. See [CHANGELOG.md](CHANGELOG.md).
+Version 0.5.1. See [CHANGELOG.md](CHANGELOG.md).
 
-- `skein-steps-data` and `skein-steps-ai` are at 0.4.2. The seven packages for a service are at 0.1.1.
+- `skein-steps-data` and `skein-steps-ai` are at 0.4.3. The seven packages for a service are at 0.1.2.
 - Every package needs version 0.9.0 of the core, and the ones for GitHub and GitLab 0.9.2. The examples `support-desk` and `review-merged` need Core 0.10.0. `make check` runs `skein lint`, which checks every package against the core's interface 1.
 - The steps are tested with fakes. No package for a service was run against the real one.
 - `classify_at`, `screen_text_at` and `judge_with_evidence` were also run once on a real model, with the `AnthropicModel` driver.

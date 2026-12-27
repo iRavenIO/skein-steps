@@ -28,7 +28,7 @@ Then bind the drivers the steps need. [examples/](../examples/README.md) holds w
 
 ## Dependencies
 
-- Every package needs the core (`skein`) and driver contracts from [skein-drivers](https://github.com/iRavenIO/skein-drivers). None imports another.
+- Every package needs the core (`skein-core`) and driver contracts from [skein-drivers](https://github.com/iRavenIO/skein-drivers). None imports another.
 - The [examples](../examples/README.md) use `data`, `ai`, `email`, `gitlab` and `slack`.
 
 ## Rules

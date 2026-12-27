@@ -1,4 +1,4 @@
-"""Tests of `index_documents` (T6.1)."""
+"""Tests of `index_documents`."""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ def test_index_documents_on_a_fake_search_passes_the_paths_to_build(project: Any
     write_docs(project)
     search = fake(Search, answers={"build": "elsewhere"})
     run = project.run(LINE, drivers={"search": search})
-    assert run.status != "passed" or run.outputs("docs")["documents"] == 5
+    assert run.status == "failed" and "must exist" in run.explain()  # the fake built nothing
     [(name, arguments)] = search.calls
     assert name == "build" and len(arguments["paths"]) == 5
     assert arguments["paths"][0].endswith("docs/invoices.md")  # sorted by the files driver

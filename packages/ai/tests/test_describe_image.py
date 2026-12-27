@@ -1,4 +1,4 @@
-"""Tests of `describe_image` (T8.1)."""
+"""Tests of `describe_image`."""
 
 from __future__ import annotations
 

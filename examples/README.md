@@ -41,6 +41,6 @@ uv run pytest examples -q
 
 The ticket-triage tests include a run over 20,000 rows, so they take longer than the tests of a package.
 
-## Not finished
+## Limits
 
-Only ticket-triage has a test with a real service. The other examples were run on stand-ins only. The live test of ticket-triage has not been run here.
+The examples run on stand-ins. Only ticket-triage has a test with a real service, marked `live`.

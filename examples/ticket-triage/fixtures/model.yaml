@@ -3,7 +3,7 @@
 answers:
   structured:
     $sequence:
-    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}\'
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}'
       data:
         label: bug
         reason: It reads like a bug ticket.
@@ -13,7 +13,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "billing", "reason": "It reads like a billing ticket.", "probabilities": [{"label": "billing", "probability": 0.9}]}\'
+    - text: '{"label": "billing", "reason": "It reads like a billing ticket.", "probabilities": [{"label": "billing", "probability": 0.9}]}'
       data:
         label: billing
         reason: It reads like a billing ticket.
@@ -23,7 +23,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}\'
+    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}'
       data:
         label: question
         reason: It reads like a question ticket.
@@ -33,7 +33,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}\'
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}'
       data:
         label: bug
         reason: It reads like a bug ticket.
@@ -43,7 +43,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}\'
+    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}'
       data:
         label: question
         reason: It reads like a question ticket.
@@ -53,7 +53,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}\'
+    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}'
       data:
         label: question
         reason: It reads like a question ticket.
@@ -63,7 +63,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}\'
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}'
       data:
         label: bug
         reason: It reads like a bug ticket.
@@ -73,7 +73,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "billing", "reason": "It reads like a billing ticket.", "probabilities": [{"label": "billing", "probability": 0.9}]}\'
+    - text: '{"label": "billing", "reason": "It reads like a billing ticket.", "probabilities": [{"label": "billing", "probability": 0.9}]}'
       data:
         label: billing
         reason: It reads like a billing ticket.
@@ -83,7 +83,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}\'
+    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}'
       data:
         label: question
         reason: It reads like a question ticket.
@@ -93,7 +93,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}\'
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}'
       data:
         label: bug
         reason: It reads like a bug ticket.
@@ -103,7 +103,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "billing", "reason": "It reads like a billing ticket.", "probabilities": [{"label": "billing", "probability": 0.9}]}\'
+    - text: '{"label": "billing", "reason": "It reads like a billing ticket.", "probabilities": [{"label": "billing", "probability": 0.9}]}'
       data:
         label: billing
         reason: It reads like a billing ticket.
@@ -113,7 +113,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}\'
+    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}'
       data:
         label: question
         reason: It reads like a question ticket.
@@ -123,7 +123,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}\'
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}'
       data:
         label: bug
         reason: It reads like a bug ticket.
@@ -133,7 +133,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "billing", "reason": "It reads like a billing ticket.", "probabilities": [{"label": "billing", "probability": 0.9}]}\'
+    - text: '{"label": "billing", "reason": "It reads like a billing ticket.", "probabilities": [{"label": "billing", "probability": 0.9}]}'
       data:
         label: billing
         reason: It reads like a billing ticket.
@@ -143,7 +143,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}\'
+    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}'
       data:
         label: question
         reason: It reads like a question ticket.
@@ -153,7 +153,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}\'
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}'
       data:
         label: bug
         reason: It reads like a bug ticket.
@@ -163,7 +163,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}\'
+    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}'
       data:
         label: question
         reason: It reads like a question ticket.
@@ -173,7 +173,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}\'
+    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}'
       data:
         label: question
         reason: It reads like a question ticket.
@@ -183,7 +183,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}\'
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}'
       data:
         label: bug
         reason: It reads like a bug ticket.
@@ -193,7 +193,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "billing", "reason": "It reads like a billing ticket.", "probabilities": [{"label": "billing", "probability": 0.9}]}\'
+    - text: '{"label": "billing", "reason": "It reads like a billing ticket.", "probabilities": [{"label": "billing", "probability": 0.9}]}'
       data:
         label: billing
         reason: It reads like a billing ticket.
@@ -203,7 +203,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}\'
+    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}'
       data:
         label: question
         reason: It reads like a question ticket.
@@ -213,7 +213,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}\'
+    - text: '{"label": "bug", "reason": "It reads like a bug ticket.", "probabilities": [{"label": "bug", "probability": 0.9}]}'
       data:
         label: bug
         reason: It reads like a bug ticket.
@@ -223,7 +223,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "billing", "reason": "It reads like a billing ticket.", "probabilities": [{"label": "billing", "probability": 0.9}]}\'
+    - text: '{"label": "billing", "reason": "It reads like a billing ticket.", "probabilities": [{"label": "billing", "probability": 0.9}]}'
       data:
         label: billing
         reason: It reads like a billing ticket.
@@ -233,7 +233,7 @@ answers:
       input_tokens: 40
       output_tokens: 12
       stop_reason: stop
-    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}\'
+    - text: '{"label": "question", "reason": "It reads like a question ticket.", "probabilities": [{"label": "question", "probability": 0.9}]}'
       data:
         label: question
         reason: It reads like a question ticket.

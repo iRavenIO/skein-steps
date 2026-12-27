@@ -1,4 +1,4 @@
-"""Tests of `video_frames` (T10.10). The test videos are made with ffmpeg."""
+"""Tests of `video_frames`. The test videos are made with ffmpeg."""
 
 from __future__ import annotations
 

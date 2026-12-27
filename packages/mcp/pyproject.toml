@@ -1,6 +1,6 @@
 [project]
 name = "skein-steps-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "Steps that use the tools of an MCP server."
 readme = "README.md"
 license = "Apache-2.0"

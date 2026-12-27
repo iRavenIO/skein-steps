@@ -6,7 +6,7 @@ Tests of the repository as a whole: rules that hold across the packages. Tests o
 
 | File | What it is |
 |---|---|
-| [test_design.py](test_design.py) | The logo files are those of the design. No file holds a colour, no page a picture but the logo, and a diagram uses only the two class lines of the design. No code writes an escape code or asks whether there is a terminal |
+| [test_design.py](test_design.py) | The logo files are not edited. No file holds a colour, no page a picture but the logo, and a diagram uses only the two class lines of the design. No code writes an escape code or asks whether there is a terminal |
 | [test_examples.py](test_examples.py) | Every example line of every step matches that step and no other, with `WITH` where services share a sentence. Every step has a name of its own |
 | [test_flow_language.py](test_flow_language.py) | Flows in examples and documents have no removed form, and their `RUN`, `GO`, `ON` and `WITH` lines have free text |
 | [test_install_sources.py](test_install_sources.py) | Every uv source is a workspace member or a repository of `iRavenIO` on GitHub |

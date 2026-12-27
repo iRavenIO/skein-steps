@@ -1,4 +1,4 @@
-"""Tests of `read_rows` (T2.1)."""
+"""Tests of `read_rows`."""
 
 from __future__ import annotations
 
@@ -77,7 +77,7 @@ def test_a_missing_file_fails_the_line_and_is_not_retried(project: Any) -> None:
         "GIVEN the files matching data/*",
     ],
 )
-def test_every_step_here_is_safe(project: Any, line: str) -> None:
+def test_the_steps_that_read_are_safe(project: Any, line: str) -> None:
     project.write("data/t.csv", CSV)
     path = project.root / "flows" / "safe.skein"
     path.write_text(f"FLOW: Safe\n\n  {line}\n")

@@ -12,7 +12,7 @@ The importable code of the package [`skein-steps-example`](../../README.md).
 
 ## Dependencies
 
-`skein`.
+`skein-core`.
 
 ## Rules here
 

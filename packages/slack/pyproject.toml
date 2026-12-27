@@ -1,6 +1,6 @@
 [project]
 name = "skein-steps-slack"
-version = "0.1.1"
+version = "0.1.2"
 description = "Steps that send messages and files to Slack, and read a channel."
 readme = "README.md"
 license = "Apache-2.0"

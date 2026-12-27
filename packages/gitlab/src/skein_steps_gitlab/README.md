@@ -27,7 +27,7 @@ The importable code of the package [`skein-steps-gitlab`](../../README.md).
 
 ## Dependencies
 
-`skein` and the contract `GitLab` of `skein-drivers-gitlab`.
+`skein-core` and the contract `GitLab` of `skein-drivers-gitlab`.
 
 ## Rules here
 

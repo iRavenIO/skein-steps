@@ -35,8 +35,11 @@ def new_package(name: str) -> int:
         ),
         ("skein_steps_example", f"skein_steps_{name}"),
         ("skein-steps-example", f"skein-steps-{name.replace('_', '-')}"),
-        ("The template is never installed. A package made from it is:\n\n", ""),
-        ("subdirectory=packages/example", f"subdirectory=packages/{name}"),
+        (
+            "The template is never installed. "
+            "A published package made from it is installed with:\n\n",
+            "",
+        ),
         ("pytest templates -q\n", f"pytest packages/{name} -q\n"),
         ("skein lint templates/*", f"skein lint packages/{name}"),
         ("# `templates/package/tests`", f"# `packages/{name}/tests`"),
@@ -85,6 +88,12 @@ def new_step(package: str, step: str) -> int:
     if module.exists() or test.exists():
         print(f"{module} or {test} exists already", file=sys.stderr)
         return 1
+    pyproject = folder / "pyproject.toml"
+    text = pyproject.read_text(encoding="utf-8")
+    group = '[project.entry-points."skein.steps"]\n'
+    if group not in text:
+        print(f"{pyproject} has no {group.strip()} table", file=sys.stderr)
+        return 1
     source = (TEMPLATE / "src" / "skein_steps_example" / "echo.py").read_text(encoding="utf-8")
     module.write_text(
         source.replace('"echo {text}"', f'"{step.replace("_", " ")} {{text}}"')
@@ -103,12 +112,6 @@ def new_step(package: str, step: str) -> int:
         .replace("FLOW: Echo", f"FLOW: {step}"),
         encoding="utf-8",
     )
-    pyproject = folder / "pyproject.toml"
-    text = pyproject.read_text(encoding="utf-8")
-    group = '[project.entry-points."skein.steps"]\n'
-    if group not in text:
-        print(f"{pyproject} has no {group.strip()} table", file=sys.stderr)
-        return 1
     entry = f'{step} = "skein_steps_{package}.{step}"\n'
     pyproject.write_text(text.replace(group, group + entry, 1), encoding="utf-8")
     print(f"created {module.relative_to(ROOT)} and {test.relative_to(ROOT)}; registered it")

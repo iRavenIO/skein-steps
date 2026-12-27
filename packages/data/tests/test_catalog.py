@@ -1,4 +1,4 @@
-"""The catalog of the data package equals its snapshot (T2.3, kept up to date by every step)."""
+"""The catalog of the data package equals its snapshot."""
 
 from __future__ import annotations
 

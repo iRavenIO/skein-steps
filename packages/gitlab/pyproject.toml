@@ -1,6 +1,6 @@
 [project]
 name = "skein-steps-gitlab"
-version = "0.1.1"
+version = "0.1.2"
 description = "Steps that read, open and comment on the merge requests and issues of GitLab."
 readme = "README.md"
 license = "Apache-2.0"

@@ -52,7 +52,7 @@ model = "mistralai/Timestral-5M"
 revision = "bdd20cfc15a3fea0e4cb5ccef37f8d3ca7aa335f"
 ```
 
-The flow does not change. This table was planned here, but the real model was not run.
+The flow does not change. A test plans this table. It was not run with the real model.
 
 ## Bind your own forecaster
 

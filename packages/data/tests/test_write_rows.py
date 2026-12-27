@@ -1,4 +1,4 @@
-"""Tests of `write_rows` (T2.2)."""
+"""Tests of `write_rows`."""
 
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def test_write_rows_writes_the_rows_of_files_in_order_and_skips_a_failed_pass(
         {"n": 3, "k": 1},
     ]
     warnings = [r for r in run.log if r["level"] == "warning"]
-    assert warnings == [] or all("skipped" in str(r) for r in warnings)
+    assert [w["fields"]["skipped"] for w in warnings if "skipped" in w["message"]] == [1]
 
 
 def test_write_rows_a_second_run_writes_the_same_bytes(project: Any) -> None:

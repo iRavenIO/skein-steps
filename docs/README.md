@@ -7,7 +7,8 @@ The written rules of this repository: what each step does, why it was built that
 | File | What it is |
 |---|---|
 | [steps.md](steps.md) | The reference of the steps: rules for every step, lines, capabilities, outputs, behaviour, and the ticket-triage example |
-| [DECISIONS.md](DECISIONS.md) | Questions that came up while building, with the answer, the reason and the task |
+| [questions.md](questions.md) | Questions that people ask, with the answer first |
+| [DECISIONS.md](DECISIONS.md) | Questions that came up while building, with the answer and the reason |
 | [layout.md](layout.md) | The workspace, packaging, dependency sources and checks |
 | [logo/](logo/README.md) | The logo, for a light and for a dark ground |
 

@@ -1,4 +1,4 @@
-"""The forms of the labels of `classify` (T10.2)."""
+"""The forms of the labels of `classify`."""
 
 from __future__ import annotations
 

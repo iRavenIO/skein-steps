@@ -1,4 +1,4 @@
-"""Tests of `evaluate` (T2.3)."""
+"""Tests of `evaluate`."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Tests of `forecast` (T10.6)."""
+"""Tests of `forecast`."""
 
 from __future__ import annotations
 

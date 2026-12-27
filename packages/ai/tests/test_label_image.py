@@ -1,4 +1,4 @@
-"""Tests of `label_image` (T8.2)."""
+"""Tests of `label_image`."""
 
 from __future__ import annotations
 

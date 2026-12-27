@@ -1,4 +1,4 @@
-"""The ticket-triage example runs on fakes, and its documented commands work (T4.1)."""
+"""The ticket-triage example runs on fakes, and its documented commands work."""
 
 from __future__ import annotations
 
@@ -12,6 +12,8 @@ from typing import Any
 
 import pytest
 from skein import Skein
+from skein.testing import fake
+from skein_drivers_model import Model
 
 EXAMPLE = Path(__file__).parent.parent
 SKEIN = str(Path(sys.executable).parent / "skein")
@@ -193,3 +195,11 @@ def test_a_dry_run_plans_and_skips_every_line_that_calls_a_model(project: Path) 
     )
     assert done.returncode == 0, done.stdout + done.stderr
     assert "dry run" in done.stdout + done.stderr
+    model = fake(Model)
+    dry = engine(project).run(
+        project / "flows" / "triage.skein",
+        executor="inline",
+        driver_objects={"model": model},
+        dry_run=True,
+    )
+    assert dry.status == "passed" and model.calls == [], dry.explain()

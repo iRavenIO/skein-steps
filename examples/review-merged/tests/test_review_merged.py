@@ -1,4 +1,4 @@
-"""A scheduled flow reviews each merged merge request once (T11.11)."""
+"""A scheduled flow reviews each merged merge request once."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Tests of `index_vectors` (T10.7)."""
+"""Tests of `index_vectors`."""
 
 from __future__ import annotations
 

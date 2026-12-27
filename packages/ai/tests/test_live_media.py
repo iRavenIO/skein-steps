@@ -1,4 +1,4 @@
-"""The four image and audio steps on real providers. Deselected by default; run with `-m live`.
+"""Image and audio steps on real providers. Deselected by default; run with `-m live`.
 The image steps need `SKEIN_DRIVERS__MODEL__API_KEY` and `SKEIN_DRIVERS__MODEL__MODEL` and use
 `SKEIN_LIVE_MODEL_USE` (default `skein_drivers_model.openai:OpenAIModel`); `transcribe`
 needs `SKEIN_DRIVERS__SPEECH__API_KEY` and uses `SKEIN_LIVE_SPEECH_USE` (default

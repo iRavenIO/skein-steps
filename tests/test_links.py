@@ -10,9 +10,11 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 LINK = re.compile(r"\]\((?!https?:|mailto:)([^)\s#]*)(?:#([^)\s]+))?\)")
+# A package page goes to PyPI, so it links with full addresses; these are checked as files too.
+OURS = "https://github.com/iRavenIO/skein-steps/blob/main/"
 CODE = re.compile(r"^ *```.*?^ *```", re.S | re.M)
 # The template names the wiki page that its step gets in a new package.
-NOT_YET = {("templates/package/README.md", "../../wiki/step-echo.md")}
+NOT_YET = {("templates/package/README.md", "wiki/step-echo.md")}
 
 
 def pages() -> list[Path]:
@@ -45,9 +47,13 @@ def anchors(path: Path) -> set[str]:
 def broken(page: Path, text: str) -> list[str]:
     """The links in the text of a page that lead nowhere."""
     found = []
-    for target, anchor in LINK.findall(CODE.sub("", text)):
+    shown = CODE.sub("", text)
+    ours = re.findall(rf"\]\({re.escape(OURS)}([^)\s#]+)(?:#([^)\s]+))?\)", shown)
+    for target, anchor, base in [(t, a, None) for t, a in LINK.findall(shown)] + [
+        (t, a, ROOT) for t, a in ours
+    ]:
         name = page.relative_to(ROOT).as_posix()
-        path = page.parent / target if target else page
+        path = (base or page.parent) / target if target else page
         if (name, target) in NOT_YET:
             continue
         # A page of the repository links only into the repository: a clone has nothing beside it.
@@ -74,6 +80,7 @@ def test_every_link_leads_somewhere() -> None:
         ("[a](steps.md#no-such-heading)", 1),
         ("[a](#no-such-heading)", 1),
         ("[a](../../Core/README.md)", 1),
+        (f"[a]({OURS}docs/nothing.md)", 1),
     ],
 )
 def test_a_broken_link_is_found(link: str, faults: int) -> None:

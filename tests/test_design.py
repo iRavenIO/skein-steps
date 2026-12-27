@@ -1,8 +1,7 @@
-"""The logo files are those of the design, and no page or file brings a look of its own.
+"""The logo files are not edited, and no page or file brings a look of its own.
 
-What a repository may hold is in docs/design-use.md of the workspace: no colour, no picture but
-the logo, no font, and diagrams in Mermaid with the class lines below. How an output looks in a
-terminal is the work of `skein.look` in the core."""
+A page holds no colour, no picture but the logo, no font, and diagrams in Mermaid with the class
+lines below. How an output looks in a terminal is the work of `skein.look` in the core."""
 
 from __future__ import annotations
 
@@ -12,11 +11,11 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from readme import logo
+from readme import logo, up_of
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGO = ROOT / "docs" / "logo"
-# There when the workspace is beside us.
+# Present only when that folder is checked out beside this one.
 DESIGN = ROOT.parent / "design" / "iraven" / "logo"
 USE = ROOT.parent / "docs" / "design-use.md"
 SHA256 = {
@@ -113,7 +112,7 @@ def test_no_file_holds_a_colour_and_no_page_another_picture() -> None:
             continue
         text = data.decode("utf-8", errors="replace")
         if path.suffix == ".md":
-            found = page_faults(text, "../" * (len(path.relative_to(ROOT).parts) - 1))
+            found = page_faults(text, up_of(path, ROOT))
         else:
             found = [line for line in text.splitlines() if COLOUR.search(line)]
         if found:

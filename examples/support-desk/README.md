@@ -67,6 +67,6 @@ Replace the tables in `skein.toml`. The flow does not change.
 - Start with a dry run, then with one ticket whose address is your own.
 - A ticket is a text from outside. The check against the help pages stops most answers that a ticket could trick the model into, not all.
 
-## Not finished
+## Limits
 
-Not run with a real model, mail server, GitLab or Slack, nor in a real container.
+Tested with fakes only: not with a real model, mail server, GitLab or Slack, nor in a real container.

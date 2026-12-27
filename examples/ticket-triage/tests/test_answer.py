@@ -1,4 +1,4 @@
-"""Grounded answers: six tickets answered from the help pages, and the cache (T6.3)."""
+"""Grounded answers: six tickets answered from the help pages, and the cache."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from skein import Skein
 EXAMPLE = Path(__file__).parent.parent
 SKEIN = str(Path(sys.executable).parent / "skein")
 INPUTS = {"tickets": "data/tickets.csv"}
-SAMPLED = [1, 8, 12, 13, 15, 16]  # sorted(random.Random(0).sample(range(24), 6)), docs/20
+SAMPLED = [1, 8, 12, 13, 15, 16]  # sorted(random.Random(0).sample(range(24), 6))
 
 
 @pytest.fixture
@@ -107,7 +107,7 @@ def test_a_second_run_calls_neither_search_nor_the_model(project: Path) -> None:
     assert all(r["fields"].get("cached") is True for r in finished)
 
 
-def test_skein_check_finds_no_problem_with_the_new_feature_too(project: Path) -> None:
+def test_skein_check_finds_no_problem_with_the_answer_flow(project: Path) -> None:
     done = subprocess.run(
         [SKEIN, "check"], cwd=project, capture_output=True, text=True, check=False
     )

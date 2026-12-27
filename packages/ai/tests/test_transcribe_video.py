@@ -1,4 +1,4 @@
-"""Tests of `transcribe` for video and with timings (T10.10)."""
+"""Tests of `transcribe` for video and with timings."""
 
 from __future__ import annotations
 

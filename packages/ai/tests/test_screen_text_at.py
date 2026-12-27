@@ -1,4 +1,4 @@
-"""Tests of `screen_text_at`, the model layer (T10.9)."""
+"""Tests of `screen_text_at`, the model layer."""
 
 from __future__ import annotations
 

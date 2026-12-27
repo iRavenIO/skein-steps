@@ -25,7 +25,7 @@ A step is one line of a Skein flow file, implemented in one Python file. Steps l
    uv run skein docs packages/* --out wiki/
    make check
    ```
-7. **Open a pull request.** Run `make check` first: it is the gate, because the workflow on GitHub runs only when someone starts it by hand. Fill in the template.
+7. **Open a pull request.** Run `make check` first; the workflow on GitHub tests every pull request. Fill in the template.
 
 ## Versions and the interface
 

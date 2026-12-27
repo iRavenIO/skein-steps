@@ -28,7 +28,7 @@ The importable code of the package [`skein-steps-github`](../../README.md).
 
 ## Dependencies
 
-`skein` and the contract `GitHub` of `skein-drivers-github`.
+`skein-core` and the contract `GitHub` of `skein-drivers-github`.
 
 ## Rules here
 

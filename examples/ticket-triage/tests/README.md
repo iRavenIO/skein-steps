@@ -32,7 +32,3 @@ The example, both step packages, the core's `skein` command and the drivers.
   ```console
   uv run pytest examples/ticket-triage -m live -q -rs
   ```
-
-## Not finished
-
-The live test has not been run in this repository.

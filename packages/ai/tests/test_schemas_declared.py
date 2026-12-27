@@ -1,4 +1,4 @@
-"""Every step that asks for data declares its schemas, and a provider takes them (T10.8)."""
+"""Every step that asks for data declares its schemas, and a provider takes them."""
 
 from __future__ import annotations
 

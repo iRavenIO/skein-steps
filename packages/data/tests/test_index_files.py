@@ -1,4 +1,4 @@
-"""Tests of `index_files` (T5.1)."""
+"""Tests of `index_files`."""
 
 from __future__ import annotations
 

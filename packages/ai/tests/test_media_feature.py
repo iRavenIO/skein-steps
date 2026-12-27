@@ -1,4 +1,4 @@
-"""T8.5: one flow with the four image and audio steps, on fakes."""
+"""One flow with the four image and audio steps, on fakes."""
 
 from __future__ import annotations
 

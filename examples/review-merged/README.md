@@ -70,6 +70,6 @@ use = "skein_drivers_model.openai:OpenAIModel"
 - The changes go to the service of the model. Check that you may send your code there.
 - A change is a text from outside. The model may be tricked by what stands in it, so its review does not replace that of a person.
 
-## Not finished
+## Limits
 
-Not run with a real GitLab or a real model, nor from a real cron.
+Tested with fakes only: not with a real GitLab, a real model or a real cron.

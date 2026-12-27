@@ -1,4 +1,4 @@
-"""Which steps of the package are safe to repeat, and which a dry run runs."""
+"""Which steps of the package are safe to repeat."""
 
 from __future__ import annotations
 

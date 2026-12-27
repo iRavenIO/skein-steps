@@ -47,14 +47,14 @@ The core and the drivers come from their public repositories on GitHub; `uv.lock
 ```toml
 # pyproject.toml (workspace root)
 [tool.uv.sources]
-skein = { git = "https://github.com/iRavenIO/Skein", branch = "main" }
+skein-core = { git = "https://github.com/iRavenIO/Skein", branch = "main" }
 skein-drivers-files = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/files", branch = "main" }
 skein-drivers-model = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/model", branch = "main" }
 skein-drivers-search = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/search", branch = "main" }
 # and every other driver in the same way
 ```
 
-No source may be a path outside this repository: uv reads these sources when a project installs a package straight from GitHub (`uv add "skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps#subdirectory=packages/ai"`), and in that clone `../Core` and `../Drivers` do not exist (`tests/test_install_sources.py`). To build against what is on their `main`: `uv lock --upgrade-package skein --upgrade-package skein-drivers-model` (and the others). To try an unmerged change of `../Core` or `../Drivers` for a moment: `uv pip install -e ../Core`, then `uv run --no-sync …`; never commit a path source.
+No source may be a path outside this repository: uv reads these sources when a project installs a package straight from GitHub (`uv add "skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps#subdirectory=packages/ai"`), and in that clone `../Core` and `../Drivers` do not exist (`tests/test_install_sources.py`). To build against what is on their `main`: `uv lock --upgrade-package skein-core --upgrade-package skein-drivers-model` (and the others). To try an unmerged change of `../Core` or `../Drivers` for a moment: `uv pip install -e ../Core`, then `uv run --no-sync …`; never commit a path source.
 
 The example's tests install the `openai` extra only for the optional live test. CI checks out all three repositories side by side, as in skein-drivers. They are public, so no token is needed.
 
@@ -64,7 +64,7 @@ The example's tests install the `openai` extra only for the optional live test. 
 - **What belongs in a package**: only steps many projects would write the same way ([docs/steps.md · What belongs in a package](steps.md#what-belongs-in-a-package)). A step never reads or writes data except through a driver, inside its job; the engine never touches data.
 - Flow files in tests, docs and examples use the core's language (keywords in capitals, `{…}` values, `[…]` names).
 - Packages and steps are created with `scripts/new.py`, never from scratch.
-- The README of the repository and of a package begins with the logo, one sentence, the smallest flow that runs, and its output. `scripts/readme.py` runs the flow and writes the output; `tests/test_readmes.py` compares it. The README of every package has the same headings in the same order: The files of this flow, Install, Settings, The steps, what only this package has, Test.
+- The README of the repository and of a package begins with the logo, one sentence, the smallest flow that runs, and its output. `scripts/readme.py` runs the flow and writes the output; `tests/test_readmes.py` compares it. The README of every package has the same headings in the same order: The files of this flow, Install, Settings, The steps, Limits, Faults, what only this package has, Test.
 - A page holds no picture but the logo, no badge and no colour. A diagram is Mermaid, with the class lines in `tests/test_design.py`.
 - Code that writes for a person in a terminal uses `skein.look` of the core. No file here writes an escape code itself.
 - A step package depends on driver **contracts** (for types such as `Completion`), never on a provider SDK.

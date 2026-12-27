@@ -1,4 +1,4 @@
-"""The sample of `docs/steps.md`, "What is done instead", does what the page says (T14.2)."""
+"""The sample of `docs/steps.md`, "What is done instead", does what the page says."""
 
 from __future__ import annotations
 

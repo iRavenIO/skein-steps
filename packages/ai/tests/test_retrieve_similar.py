@@ -1,4 +1,4 @@
-"""Tests of `retrieve_similar` (T10.7)."""
+"""Tests of `retrieve_similar`."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 [project]
 name = "skein-steps-jira"
-version = "0.1.1"
+version = "0.1.2"
 description = "Steps that read, open, comment on and move the issues of Jira."
 readme = "README.md"
 license = "Apache-2.0"

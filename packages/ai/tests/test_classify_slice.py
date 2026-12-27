@@ -1,4 +1,4 @@
-"""Tests of `classify_slice` (T5.3). The row loop is shared with `classify_rows`, whose own
+"""Tests of `classify_slice`. The row loop is shared with `classify_rows`, whose own
 tests cover the retries, the log and the memory; these cover a part of a file."""
 
 from __future__ import annotations

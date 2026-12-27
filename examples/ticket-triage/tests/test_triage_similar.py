@@ -1,4 +1,4 @@
-"""flows/triage-similar.skein runs without a key or vec1 (T10.7)."""
+"""flows/triage-similar.skein runs without a key or vec1."""
 
 from __future__ import annotations
 
@@ -36,4 +36,4 @@ def test_each_new_ticket_gets_the_three_most_similar_past_tickets(tmp_path: Path
     found = [json.loads(line) for line in written.read_text(encoding="utf-8").splitlines()]
     tickets = (root / "data" / "tickets-small.csv").read_text(encoding="utf-8").splitlines()
     assert len(found) == len(tickets) - 1
-    assert all("P" in json.dumps(row) for row in found)
+    assert all(len(ids) == 3 and all(i.startswith("P") for i in ids) for ids in found)

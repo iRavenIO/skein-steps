@@ -1,6 +1,51 @@
 # Changelog
 
-Each package has its own version. The first public tag of this repository is `0.5.0`. The tags of older versions are in the private repository where the work began. The packages since 0.4.0 are built for interface 1 of the core, those before for interface 0.
+Each package has its own version. The first public tag of this repository is `0.5.0`. The tags of older versions are not in this repository. The packages since 0.4.0 are built for interface 1 of the core, those before for interface 0.
+
+## 0.5.1
+
+27 December 2026. The first version on PyPI. No step changed. Every package has a new patch version for its page.
+
+- The page of each package lists the settings of its driver with their defaults, what each step does, the limits, and the faults that people meet.
+- `docs/questions.md` answers the questions that people ask.
+- `scripts/new.py` refuses a bad name before it writes a file.
+- GitHub runs the tests on a push and on a pull request. A tag publishes the packages.
+
+### skein-steps-data 0.4.3
+
+- Its page is complete.
+
+### skein-steps-ai 0.4.3
+
+- Its page is complete.
+
+### skein-steps-email 0.1.2
+
+- Its page is complete.
+
+### skein-steps-github 0.1.2
+
+- Its page is complete.
+
+### skein-steps-gitlab 0.1.2
+
+- Its page is complete.
+
+### skein-steps-http 0.1.2
+
+- Its page is complete.
+
+### skein-steps-jira 0.1.2
+
+- Its page is complete.
+
+### skein-steps-mcp 0.1.2
+
+- Its page is complete.
+
+### skein-steps-slack 0.1.2
+
+- Its page is complete.
 
 ## 0.5.0
 
@@ -16,7 +61,7 @@ Each package has its own version. The first public tag of this repository is `0.
 - `uv.lock` has Core 0.10.0, and all tests ran on it. `STEPS.md` has its new step, `OTHERWISE the line is done again`.
 - The pages of `wiki/` are written again with Core 0.10.0, which marks a flow as `skein`.
 - The README of the repository, of each package and of the template begins with the logo, one sentence, the smallest flow that runs, and its output. A test runs each of these flows and compares the output with the page.
-- Each README shows how to install the package from GitHub. Before, it named a package on PyPI, where nothing is published yet.
+- Each README shows how to install the package from GitHub.
 - `scripts/readme.py` is new: it runs the flow of a README and writes the output into the page. A package made by `scripts/new.py` begins in the same way.
 - The README of every package has the same headings in the same order, and says of each step whether it is safe to repeat. A package made by `scripts/new.py` has them too, and its commands name its own folder.
 - The outputs are those of the core with the new command line, which says when a line ended and how long it took. The packages did not change for it.
@@ -130,7 +175,7 @@ None of the seven new packages was run against its real service: they were teste
 ### skein-steps-ai 0.3.2
 
 - `describe_images_as_schema` and its form with a context say what they were given when the schema is not a JSON object. The path of a file as text, such as `{input.schema}`, is refused as before, but the message now says that a path is not read here.
-- Run on the real MiniMax service: `speak_text`, `sample_video`, `sample_video_scenes`, `transcribe_with_timings` on a video, and the four `describe_images` steps. `retrieve_under` was run on 774 real documents. `forecast`, `index_vectors`, `retrieve_similar` and the use of a `decide` driver were not run on a real service.
+- Run on the real MiniMax service: `speak`, `video_frames`, `video_frames_at_scene_changes`, `transcribe_with_timings` on a video, and the four `describe_images` steps. `retrieve_under` was run on 774 real documents. `forecast`, `index_vectors`, `retrieve_similar` and the use of a `decide` driver were not run on a real service.
 
 ### skein-steps-ai 0.3.1
 
