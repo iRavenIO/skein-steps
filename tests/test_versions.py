@@ -128,7 +128,7 @@ def test_the_changelog_has_an_entry_for_each_package() -> None:
     if sections[0].startswith("Unreleased\n"):  # what changed since the newest version
         sections = sections[1:]
     newest, _, _, before = sections[:4]
-    assert newest.startswith("0.5.1\n") and before.startswith("0.4.0\n")
+    assert newest.startswith("0.5.2\n") and before.startswith("0.4.0\n")
     for name, version in VERSIONS.items():
         assert f"### skein-steps-{name} {version}\n" in newest
     assert "### skein-steps-data 0.4.0\n" in before and "### skein-steps-ai 0.4.0\n" in before

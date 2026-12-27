@@ -100,7 +100,7 @@ Adding a step: [CONTRIBUTING.md](CONTRIBUTING.md). What each folder holds: [docs
 
 ## Status
 
-Version 0.5.1. See [CHANGELOG.md](CHANGELOG.md).
+Version 0.5.2. See [CHANGELOG.md](CHANGELOG.md).
 
 - `skein-steps-data` and `skein-steps-ai` are at 0.4.3. The seven packages for a service are at 0.1.2.
 - Every package needs version 0.9.0 of the core, and the ones for GitHub and GitLab 0.9.2. The examples `support-desk` and `review-merged` need Core 0.10.0. `make check` runs `skein lint`, which checks every package against the core's interface 1.
