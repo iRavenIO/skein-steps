@@ -9,7 +9,7 @@ Each package has its own version. The first public tag of this repository is `0.
 - The page of each package lists the settings of its driver with their defaults, what each step does, the limits, and the faults that people meet.
 - `docs/questions.md` answers the questions that people ask.
 - `scripts/new.py` refuses a bad name before it writes a file.
-- GitHub runs the tests on a push and on a pull request. A tag publishes the packages.
+- A version tag starts the tests on GitHub, and then publishes the packages.
 
 ### skein-steps-data 0.4.3
 

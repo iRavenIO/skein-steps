@@ -96,7 +96,7 @@ Questions that the other pages do not settle, with the answer and the reason.
 | What exit status does a run have when a classification fails and is escalated? | A pass that is escalated returns a safe row and does not fail, so the run ends with 0. Status 5 is shown with an answer that fails, within `ALLOW {10%} FAILURES` |
 | How can a feature with passes at the same time run on a fake? | With a class of the project that answers from the prompt (`fixtures/rule_model.py`). A script with a fixed order would give a ticket the answer of another |
 | Which Python does uv take? | Its own: `python-preference = "only-managed"`. The one from python.org for macOS cannot load SQLite extensions, and tests were skipped because of it. |
-| When do the workflows on GitHub run? | The tests on a push to `main` and on a pull request. A tag publishes the packages, after the tests have passed. |
+| When do the workflows on GitHub run? | Only when a version is tagged, to keep the cost low: the tests, and then the packages are published. Anybody who may write to the repository can also start the tests by hand. |
 | Does `describe_images_as_schema` read the path of a schema given as text? | No, a text stays text. The message now says that a path is not read here. |
 | Where are the outputs `status` and `json` of the `http` steps, and the headers in the doc string, from? | The `http` driver gives the status and the data, and the core passes a doc string to the step. |
 | When is an answer only in the file? | Above 64 KiB, the limit of `ask`, or when it is bytes. The output `only_in_file` says so and a flow can route on it: an empty `body` alone would not say why. |
