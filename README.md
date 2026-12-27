@@ -5,7 +5,7 @@
 
 # skein-steps
 
-Step packages for [Skein](https://github.com/iRavenIO/Skein): a step is one line of a flow, written in one Python file.
+Ready steps for [Skein](https://github.com/iRavenIO/Skein), the Python library for AI workflows in plain text: a step is one line of a flow, written in one Python file.
 
 ```skein
 FLOW: Count the tickets
