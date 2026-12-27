@@ -1,0 +1,46 @@
+[skein]
+flows = "flows/"
+
+[use]
+steps = ["steps/", "skein-steps-data", "skein-steps-ai"]
+
+[drivers.files]
+use = "skein_drivers_files:LocalFiles"
+
+[drivers.search]
+use = "skein_drivers_search.local:LocalSearch"
+
+# The model is a fake by default: the example runs in a minute without a key. The triage
+# flows read their answers from fixtures/model.yaml; flows/answer.skein has its own
+# script, fixtures/model-answer.yaml (see README.md). To use OpenAI, run with
+# `--driver model=skein_drivers_model.openai:OpenAIModel` (see README.md).
+[drivers.model]
+use = "fake:fixtures/model.yaml"
+contract = "skein_drivers_model:Model"
+
+# flows/triage-similar.skein keeps its vectors with a small exact driver of this project,
+# which needs no vec1. For real data, use "skein_drivers_vectors.sqlite:SqliteVectors".
+[drivers.vectors]
+use = "fixtures.memory_vectors:MemoryVectors"
+
+# flows/triage-v040.skein uses two models. The class of this project answers by rules, so
+# the flow runs without a key. For real models, use a class of skein-drivers-model here and
+# name the models in config/drivers/model_fast.yaml and config/drivers/model_smart.yaml.
+[drivers.model_fast]
+use = "fixtures.rule_model:RuleModel"
+
+[drivers.model_smart]
+extends = "model_fast"
+
+[[config.ticket_labels]]
+label = "bug"
+description = "something in the app does not work"
+examples = ["The app closes by itself."]
+
+[[config.ticket_labels]]
+label = "billing"
+description = "money, an invoice or a card"
+
+[[config.ticket_labels]]
+label = "question"
+description = "how to do something in the app"

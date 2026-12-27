@@ -1,0 +1,8 @@
+FLOW: Forecast the sales of the next two weeks
+
+  WHEN the next 14 values of {input.daily} are forecast
+    """
+    sales
+    """
+    AS [f]
+  RETURN {f.file}

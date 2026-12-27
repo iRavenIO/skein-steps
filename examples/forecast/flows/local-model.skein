@@ -1,0 +1,13 @@
+# The same forecast with a model that runs on this machine while the flow runs.
+FLOW: Forecast the sales with a model of this machine
+
+  BACKGROUND:
+    SERVE the forecasting model [timestral]
+
+  WHEN the next 14 values of {input.daily} are forecast
+    """
+    sales
+    """
+    AS [f]
+    WITH the forecasting model [timestral]
+  RETURN {f.file}

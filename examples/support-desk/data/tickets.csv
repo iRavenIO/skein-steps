@@ -1,0 +1,11 @@
+id,Email,Subject,Issue
+1,customer-1@example.com,The app closes,The app stops when I open it on my old phone.
+2,customer-2@example.com,Wrong invoice,The charge on my last invoice is wrong.
+3,customer-3@example.com,Paid twice,My card was charged twice this month.
+4,customer-4@example.com,Language,How do I change the language of the app?
+5,customer-5@example.com,Help,It is all different now.
+6,customer-6@example.com,Money back,I want a refund for the charge of last month.
+7,customer-7@example.com,Print,The app stops when I print a page.
+8,customer-8@example.com,Second phone,How do I use my notes on a second phone?
+9,customer-9@example.com,Old card,The invoice shows my old card.
+10,customer-10@example.com,Print,How do I print a page?

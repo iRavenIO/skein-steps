@@ -1,0 +1,9 @@
+# The answer of the fake model to every change.
+answers:
+  complete:
+    text: "The file is closed now, also after an error. I found no fault."
+    data: null
+    model: fake
+    input_tokens: 60
+    output_tokens: 14
+    stop_reason: stop

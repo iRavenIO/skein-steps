@@ -1,0 +1,4 @@
+# The answer of the fake mail server. It sends nothing.
+answers:
+  send:
+    id: "<sent@example.com>"

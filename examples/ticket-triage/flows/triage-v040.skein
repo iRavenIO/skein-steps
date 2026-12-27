@@ -1,0 +1,69 @@
+FLOW: Answer tickets with a fast and a careful model
+
+  GIVEN the documents data/help/*/*.md
+    AS [docs]
+  RUN the triage of every ticket [Answer ticket]
+    AS [triage]
+  THEN {triage.results} are written to rows.jsonl
+    AS [rows]
+  AND a report on {rows.file} is written
+    AS [report]
+  RETURN {rows.file} AS [rows] AND {report.file} AS [report]
+
+  SCENARIO OUTLINE: Answer ticket
+    WHEN {ticket.Issue} is screened for instructions
+      AS [screen]
+      ON the text gives orders [flagged]
+        GO and refuse it [Injection]
+    WHEN pick {ticket.Company}
+      AS [company]
+      ON the company is not known [company = unknown]
+        GO to a person [Escalate]
+    WHEN {ticket.Subject} / {ticket.Issue} is classified as one of {config.ticket_labels} at 0.7
+      AS [kind]
+      WITH the fast model [model_fast]
+      ON the classification has [failed]
+        GO to a person [Escalate]
+      ON the model is not [!sure]
+        GO to a person [Escalate]
+    GIVEN the 2 passages about {ticket.Issue} under data/help/{ticket.Company}/ from {docs.index}
+      AS [passages]
+    WHEN the answer to {ticket.Issue} is written from {passages.file}
+      AS [answer]
+      WITH the careful model [model_smart]
+    THEN {answer.answer} is judged against {passages.file} with the rubric
+      """
+      Pass if every fact of the answer to {ticket.Subject} is in the evidence.
+      """
+      AS [check]
+      WITH the careful model [model_smart]
+      ON the judge [rejected] the answer
+        GO to a person [Escalate]
+      ON the judgement has [failed]
+        GO to a person [Escalate]
+    THEN ticket {ticket.id} is recorded as replied for {kind.label}
+      """
+      {answer.answer}
+      """
+      AS [row]
+    RETURN {row.file}
+
+    PER [ticket] IN {input.tickets}
+      IN PARALLEL {4}
+      ALLOW {10%} FAILURES
+
+  SCENARIO: Escalate
+    THEN ticket {ticket.id} is recorded as escalated for none
+      """
+      A person will answer this ticket.
+      """
+      AS [safe]
+    RETURN {safe.file}
+
+  SCENARIO: Injection
+    THEN ticket {ticket.id} is recorded as refused for none
+      """
+      This ticket was not given to a model.
+      """
+      AS [refused]
+    RETURN {refused.file}

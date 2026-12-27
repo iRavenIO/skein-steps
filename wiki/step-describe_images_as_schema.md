@@ -1,0 +1,47 @@
+# Step `describe_images_as_schema`
+
+`WHEN the images {images:json} are described as {schema:json}`
+
+Describe several images together with a model and answer in the shape of a JSON schema.
+
+## Parameters
+
+| Name | Type | Description |
+|---|---|---|
+| `images` | json | The images: a list of files, or a file of JSONL with `path` and optional `time_s` on each line. An optional doc string says what to describe. |
+| `schema` | json | The JSON schema of the answer: a `{config.…}` value or a JSON file from another step. |
+
+## Outputs
+
+| Name | Type |
+|---|---|
+| `data` | dict |
+
+## Codes
+
+None besides 0 (ok) and 1 (failed).
+
+## Drivers
+
+- `model`: `structured`
+- `files`: `rows`, `read`
+
+Safe: yes
+
+Retry: the default for the step's safety
+
+Timeout: 300 s
+
+## Dry outputs
+
+```json
+{"data": {}}
+```
+
+## Examples
+
+```skein
+WHEN the images {video.frames} are described as {config.scene_schema}
+```
+
+Package `skein-steps-ai` · interface 1

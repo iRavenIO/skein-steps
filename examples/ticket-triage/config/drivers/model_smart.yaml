@@ -1,0 +1,2 @@
+# The rest comes from model_fast (`extends` in skein.toml).
+model: rules-smart

@@ -1,0 +1,15 @@
+FLOW: Find the past tickets most like each new one
+
+  GIVEN the vectors of fixtures/past-tickets.jsonl are indexed in tickets
+    AS [past]
+  RUN the search for every ticket [Find similar]
+    AS [found]
+  THEN {found.results} are written to neighbours.jsonl
+    AS [written]
+
+  SCENARIO OUTLINE: Find similar
+    GIVEN the 3 items most like {ticket.text} from {past.db} in {past.collection}
+      AS [similar]
+    RETURN {similar.ids}
+
+    PER [ticket] IN {input.tickets}

@@ -1,0 +1,23 @@
+[skein]
+flows = "flows/"
+
+[use]
+steps = ["skein-steps-ai"]
+
+[drivers.files]
+use = "skein_drivers_files:LocalFiles"
+
+# The forecast is a fake by default, so the example runs without a model. README.md says how
+# to bind a class of your own.
+[drivers.forecast]
+use = "fake:fixtures/forecast.yaml"
+contract = "skein_drivers_forecast:Forecast"
+
+# What `SERVE … [timestral]` in flows/local-model.skein starts. It is a stand-in, so the example
+# downloads nothing. README.md has the table for the real model.
+[services.timestral]
+use = "week_model:WeekServer"
+ready_timeout = "30 s"
+runner = "week"
+model = "last-week"
+port = 18932

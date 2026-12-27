@@ -1,0 +1,21 @@
+[project]
+name = "review-merged"      # part of the key of every ONCE record
+
+[skein]
+flows = "flows/"
+
+[use]
+steps = ["steps/", "skein-steps-gitlab"]
+
+# A schedule gives a run no inputs, so the project stands here.
+[config]
+project = "my-group/my-project"
+
+# Both are stand-ins, so the example needs no key and reaches nobody. README.md has the real ones.
+[drivers.gitlab]
+use = "fake:fixtures/gitlab.yaml"
+contract = "skein_drivers_gitlab:GitLab"
+
+[drivers.model]
+use = "fake:fixtures/model.yaml"
+contract = "skein_drivers_model:Model"

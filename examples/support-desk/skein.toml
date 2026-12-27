@@ -1,0 +1,71 @@
+[project]
+name = "support-desk"       # part of the key of every ONCE record
+
+[skein]
+flows = "flows/"
+
+[use]
+steps = [
+  "steps/",
+  "skein-steps-data",
+  "skein-steps-ai",
+  "skein-steps-email",
+  "skein-steps-gitlab",
+  "skein-steps-slack",
+]
+
+[config]
+channel = "C0SUPPORT"       # Slack takes the id of a channel
+alerts = "C0ALERTS"
+project = "acme/support"
+
+[[config.ticket_labels]]
+label = "bug"
+description = "something in the app does not work"
+
+[[config.ticket_labels]]
+label = "billing"
+description = "money, an invoice or a card"
+
+[[config.ticket_labels]]
+label = "question"
+description = "how to do something in the app"
+
+[drivers.files]
+use = "skein_drivers_files:LocalFiles"
+
+[drivers.search]
+use = "skein_drivers_search.local:LocalSearch"
+
+# Everything below is a stand-in, so the example needs no key and reaches nobody. README.md has
+# the real drivers. The names of the models are in config/drivers/.
+[drivers.model]
+use = "fixtures.rule_model:RuleModel"
+
+[drivers.model_fast]
+extends = "model"
+
+[drivers.model_smart]
+extends = "model"
+
+[drivers.email]
+use = "fake:fixtures/email.yaml"
+contract = "skein_drivers_email:Email"
+
+[drivers.gitlab]
+use = "skein_drivers_gitlab:ScriptedGitLab"
+
+[drivers.slack]
+use = "skein_drivers_slack:ScriptedSlack"
+
+[executors]
+order = ["here", "apart"]
+
+[executors.here]
+type = "local"
+
+# For lines with `REQUIRES … [container]`. It stands for a container and is a process on this
+# computer. With skein-executors-docker, the type is "docker" and the flow stays as it is.
+[executors.apart]
+type = "local"
+offers = ["container"]

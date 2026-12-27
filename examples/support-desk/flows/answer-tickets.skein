@@ -1,0 +1,62 @@
+# Each ticket gets an answer from the help pages by email, or an issue for a person. No ticket gets
+# either of them twice, however often the flow runs.
+FLOW: Answer support tickets and tell the customer
+
+  BACKGROUND:
+    ON the run has [failed]
+      GO and report it [Report failure]
+
+  GIVEN the documents data/help/*.md
+    AS [docs]
+  RUN the triage for every ticket [Answer ticket]
+    AS [triage]
+  THEN {triage.results} are written to rows.jsonl
+    AS [rows]
+  THEN the summary of {rows.file} is posted to the channel {config.channel}
+    WITH the support team [slack]
+    ONCE in this run
+    OTHERWISE the line is skipped
+  RETURN {rows.file}
+
+  SCENARIO OUTLINE: Answer ticket
+    WHEN {ticket.Subject} / {ticket.Issue} is classified as one of {config.ticket_labels} at 0.7
+      AS [kind]
+      WITH the fast model [model_fast]
+      ON the model is not [!sure]
+        GO to [Escalate] with {ticket} because "the label was not clear"
+    GIVEN the 3 passages about {ticket.Issue} from {docs.index}
+      AS [passages]
+    WHEN the answer to {ticket.Issue} is written from {passages.file}
+      AS [answer]
+      WITH the careful model [model_smart]
+      REQUIRES a place of its own [container]
+    THEN {answer.answer} is judged against {passages.file} with the rubric
+      """
+      Pass if every fact of the answer is in the evidence.
+      """
+      ON the judge [rejected] the answer
+        GO to [Escalate] with {ticket} because "the answer was not in the help pages"
+    THEN the email {answer.answer} is sent to {ticket.Email} with subject Re: {ticket.Subject}
+      AS [mail]
+      WITH the address of the support [email]
+      ONCE for the ticket {ticket.id}
+    RETURN {mail.id}
+
+    PER [ticket] IN {input.tickets}
+      IN PARALLEL {4}
+      ALLOW {10%} FAILURES
+
+  SCENARIO: Escalate
+    NEEDS {item} because {reason}
+    THEN the issue {item.Subject} is opened in {config.project}
+      """
+      {reason}
+      """
+      AS [issue]
+      WITH the project on GitLab [gitlab]
+      ONCE for the ticket {item.id}
+    RETURN {issue.url}
+
+  SCENARIO: Report failure
+    THEN The run {run.id} failed. is posted to the channel {config.alerts}
+      WITH the support team [slack]

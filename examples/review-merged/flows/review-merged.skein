@@ -1,0 +1,30 @@
+# Every five minutes: a model reviews what was merged since the last round, and writes a comment.
+FLOW: Review every merged merge request
+
+  START every 5 minutes
+
+  GIVEN the merge requests of {config.project} merged since {last.started}
+    AS [merged]
+    WITH the project on GitLab [gitlab]
+  RUN the review for each of them [Review]
+    AS [reviews]
+  RETURN {merged.count}
+
+  SCENARIO OUTLINE: Review
+    ONCE for the merge request {mr.id}
+    GIVEN the diff of the merge request {mr.iid} of {config.project}
+      AS [diff]
+      WITH the project on GitLab [gitlab]
+    WHEN the changes in {diff.file} are reviewed without {diff.left_out}
+      AS [opinion]
+      WITH the reviewer [model]
+      OTHERWISE the comment says that the model refused
+    THEN {opinion.text} is posted as a comment on the merge request {mr.iid} of {config.project}
+      AS [comment]
+      WITH the project on GitLab [gitlab]
+      ONCE for the merge request {mr.id}
+    RETURN {comment.id}
+
+    # One failed review fails the round. Then the next round looks at the same time again.
+    PER [mr] IN {merged.items}
+      ALLOW {0} FAILURES

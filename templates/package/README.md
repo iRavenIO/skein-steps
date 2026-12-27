@@ -1,0 +1,72 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/logo/skein-white.svg">
+  <img src="../../docs/logo/skein-ink.svg" alt="Skein" width="168">
+</picture>
+
+# skein-steps-example
+
+The template for a new step package, which `scripts/new.py package <name>` copies.
+
+```skein
+FLOW: Give a text back
+
+  THEN echo hello
+    AS [said]
+  RETURN {said.text}
+```
+
+```text
+$ skein run flows/echo.skein
+flows/echo.skein  1 line
+
+ok       line 3  echo hello                                                2.2 s
+         echo
+
+passed   1 line in 2.2 s
+         returned value: "hello"
+         see it with: skein show 20261225-054722-9de6
+```
+
+## The files of this flow
+
+`skein.toml` names the package:
+
+```toml
+[use]
+steps = ["skein-steps-example"]
+```
+
+## Install
+
+The template is never installed. A package made from it is:
+
+```console
+uv add "skein-steps-example @ git+https://github.com/iRavenIO/skein-steps#subdirectory=packages/example"
+```
+
+## Settings
+
+None. The step needs no driver.
+
+## The steps
+
+| Step | Line |
+|---|---|
+| [`echo`](../../wiki/step-echo.md) | `THEN echo {text}` |
+
+Every step here is safe to repeat.
+
+## Make it yours
+
+1. Replace the example step with yours. `uv run python scripts/new.py step <package> <step>` adds one more, with its test.
+2. Write here what the package is for: one sentence, the smallest flow of your step and its files. `uv run python scripts/readme.py packages/<package>` runs the flow and writes its output.
+3. Add the drivers that your steps need to `dependencies` in `pyproject.toml`, and say above how they are set.
+4. Follow [CONTRIBUTING.md](../../CONTRIBUTING.md) for the pattern, the fields, the tests and the wiki page, which `uv run skein docs packages/* --out wiki/` writes.
+5. Delete this section.
+
+## Test
+
+```console
+uv run pytest templates -q
+uv run skein lint templates/*
+```

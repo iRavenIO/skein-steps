@@ -1,0 +1,124 @@
+[project]
+name = "skein-steps-workspace"
+version = "0.0.0"
+description = "The uv workspace of the Skein step packages. Not a package, never published."
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "ruff",
+  "mypy",
+  "types-PyYAML",
+  "skein-steps-data",
+  "skein-steps-ai[decide,forecast,vectors]",
+  "skein-steps-http",
+  "skein-steps-email",
+  "skein-steps-mcp",
+  "skein-steps-slack",
+  "skein-steps-jira",
+  "skein-steps-gitlab",
+  "skein-steps-github",
+  "skein-drivers-model[anthropic,openai]",
+  "skein-drivers-local",
+]
+
+[tool.uv]
+package = false
+# Python from uv itself. The one from python.org for macOS cannot load SQLite extensions.
+python-preference = "only-managed"
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+skein-core = { git = "https://github.com/iRavenIO/Skein", branch = "main" }
+skein-drivers-files = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/files", branch = "main" }
+skein-drivers-model = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/model", branch = "main" }
+skein-drivers-search = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/search", branch = "main" }
+skein-drivers-decide = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/decide", branch = "main" }
+skein-drivers-forecast = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/forecast", branch = "main" }
+skein-drivers-local = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/local", branch = "main" }
+skein-drivers-vectors = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/vectors", branch = "main" }
+skein-drivers-http = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/http", branch = "main" }
+skein-drivers-email = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/email", branch = "main" }
+skein-drivers-mcp = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/mcp", branch = "main" }
+skein-drivers-slack = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/slack", branch = "main" }
+skein-drivers-jira = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/jira", branch = "main" }
+skein-drivers-gitlab = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/gitlab", branch = "main" }
+skein-drivers-github = { git = "https://github.com/iRavenIO/skein-drivers", subdirectory = "packages/github", branch = "main" }
+skein-steps-data = { workspace = true }
+skein-steps-ai = { workspace = true }
+skein-steps-http = { workspace = true }
+skein-steps-email = { workspace = true }
+skein-steps-mcp = { workspace = true }
+skein-steps-slack = { workspace = true }
+skein-steps-jira = { workspace = true }
+skein-steps-gitlab = { workspace = true }
+skein-steps-github = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+  "skein_steps_data",
+  "skein_steps_ai",
+  "skein_steps_http",
+  "skein_steps_email",
+  "skein_steps_mcp",
+  "skein_steps_slack",
+  "skein_steps_jira",
+  "skein_steps_gitlab",
+  "skein_steps_github",
+  "skein_steps_example",
+]
+
+[tool.mypy]
+python_version = "3.11"
+explicit_package_bases = true
+mypy_path = [
+  "packages/data/src",
+  "packages/ai/src",
+  "packages/http/src",
+  "packages/email/src",
+  "packages/mcp/src",
+  "packages/slack/src",
+  "packages/jira/src",
+  "packages/gitlab/src",
+  "packages/github/src",
+  "templates/package/src",
+]
+
+[[tool.mypy.overrides]]
+module = ["ijson", "ijson.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+  "skein_steps_example", "skein_steps_example.*",
+  "skein_steps_data", "skein_steps_data.*",
+  "skein_steps_ai", "skein_steps_ai.*",
+  "skein_steps_http", "skein_steps_http.*",
+  "skein_steps_email", "skein_steps_email.*",
+  "skein_steps_mcp", "skein_steps_mcp.*",
+  "skein_steps_slack", "skein_steps_slack.*",
+  "skein_steps_jira", "skein_steps_jira.*",
+  "skein_steps_gitlab", "skein_steps_gitlab.*",
+  "skein_steps_github", "skein_steps_github.*",
+]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "templates", "examples", "tests"]
+addopts = "-m 'not live and not slow' --import-mode=importlib"
+pythonpath = ["templates/package/src", "scripts"]
+markers = [
+  "live: talks to a real provider; needs a key in the environment",
+  "slow: takes minutes; run by hand with -m slow",
+]
