@@ -110,3 +110,5 @@ Version 0.5.2. See [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 Apache 2.0
+
+The iRaven raven mark was drawn for iRaven. © iRaven. It is not covered by the Apache licence of the code.
